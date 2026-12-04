@@ -171,14 +171,6 @@ function tone(freq: number, start: number, length: number, volume: number) {
   osc.stop(start + length)
 }
 
-/** Two soft notes: posture, distance, sitting time, fatigue. */
-export function chime() {
-  if (!audioReady()) return
-  const t = ctx!.currentTime
-  tone(880, t, 0.18, 0.15)
-  tone(660, t + 0.22, 0.25, 0.15)
-}
-
 /** Loud alternating alarm for a fall. */
 export function alarm() {
   if (!audioReady()) return

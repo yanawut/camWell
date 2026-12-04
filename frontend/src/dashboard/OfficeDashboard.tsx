@@ -10,7 +10,7 @@ import { Glyph, LockGlyph, Mark, ZzMark } from '../envelope/marks'
 import '../envelope/envelope.css'
 import './dashboard.css'
 
-// Dashboard ห้องทำงาน (/?dashboard) — กล้องแต่ละตัว = ห้อง 1 ห้อง วาดเป็นผังหมึกบนฉลาก พร้อมตารางคนในห้อง
+// Dashboard ห้องทำงาน (/?dashboard) — กล้องแต่ละตัว = ห้อง 1 ห้อง วาดเป็นผังห้อง พร้อมตารางคนในห้อง
 // กล้องยังทำงานอยู่เบื้องหลัง (CameraStage ต้อง mount ไว้ตลอดถึงจะตรวจจับได้) แค่ซ่อนภาพไว้ เปิดดูได้จากช่องติ๊กด้านบน
 
 interface Props {
@@ -43,7 +43,7 @@ function roomPresentation(slot: CameraSlot, index: number): { title: string; var
   }
 }
 
-/** ช่องติ๊กแบบพิมพ์บนฉลาก — ข้างในเป็น checkbox จริง (กดด้วยคีย์บอร์ดได้ โปรแกรมอ่านหน้าจออ่านได้) */
+/** ช่องติ๊กกลม — ข้างในเป็น checkbox จริง (กดด้วยคีย์บอร์ดได้ โปรแกรมอ่านหน้าจออ่านได้) */
 function PrintedCheckbox({ checked, onChange, children, title }: { checked: boolean; onChange: (checked: boolean) => void; children: ReactNode; title?: string }) {
   return (
     <label className="dash-check" title={title}>
@@ -85,7 +85,6 @@ export default function OfficeDashboard({
     <>
       <AppNavigation active="dashboard" />
       <main className="dash rx-tokens">
-        <div className="dash-perf" aria-hidden="true" />
         <div className="dash-sheet">
           {fallAlerts.map((alert) => (
             <section className="dash-fall" key={alert.id} role="alert">
@@ -111,7 +110,7 @@ export default function OfficeDashboard({
             <div className="dash-head-title">
               <h1>ห้องที่กำลังตรวจสอบ</h1>
               <span className="dash-live"><span className="dash-live-dot" aria-hidden="true" />LIVE</span>
-              {IS_DEMO && <span className="rx-sample">ตัวอย่างจำลอง</span>}
+              {(IS_DEMO || cameraSlots.some((slot) => slot.source.kind === 'sim')) && <span className="rx-sample">ตัวอย่างจำลอง</span>}
             </div>
             <div className="dash-tally">
               <p className="rx-field"><span>พบในห้อง</span><span className="rx-hand">{total} คน</span></p>

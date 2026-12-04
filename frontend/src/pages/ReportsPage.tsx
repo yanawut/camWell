@@ -43,7 +43,7 @@ const CATEGORIES: AlertCategory[] = ['posture', 'fatigue', 'distance', 'fall']
 type PeopleViewMode = 'cards' | 'table'
 type RiskFilter = 'all' | 'high' | 'moderate' | 'low' | 'chronic'
 
-// สีจุดอาการตามระดับ (token ของซองยา — เปลี่ยนตามธีมเอง): ไม่มี = เส้นจาง, ต่ำ = หมึก, ปานกลาง = แดงจาง, สูง = แดง
+// สีจุดอาการตามระดับ (เปลี่ยนตามธีมเอง)
 const ZONE_STROKE: Record<ZoneSeverity, string> = {
   none: 'var(--rx-rule-soft)',
   low: 'var(--rx-ink)',
@@ -544,6 +544,7 @@ export default function ReportsPage() {
                             <div key={item.key} className="reports-symptom-row">
                               <span className="reports-symptom-name">
                                 <span className={`reports-symptom-dot is-${item.severity}`} />
+                                <span className="reports-symptom-icon" aria-hidden="true">{item.icon}</span>
                                 {item.label}
                               </span>
                               <strong className={`reports-symptom-val is-${item.severity}`}>{item.valueText}</strong>

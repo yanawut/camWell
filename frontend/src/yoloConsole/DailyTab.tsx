@@ -312,6 +312,7 @@ function PersonReportCard({ person: p, date }: { person: DailyPerson; date: stri
     pixelRatio: 2,
     backgroundColor: getComputedStyle(document.body).backgroundColor,
     filter: (node: HTMLElement) => !node.dataset?.noexport,
+    style: { scale: 'none', boxShadow: 'none' }, // เมาส์ชี้การ์ดอยู่ตอนกดบันทึก รูปต้องไม่ติดขอบเรืองแสง
   })
   const fileName = `${p.label}_${date}.png`.replace(/[\\/:*?"<>|]/g, '_')
 

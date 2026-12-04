@@ -1,35 +1,34 @@
 /*
- * ชิ้นส่วนร่วมของทุกหน้าใน /?yolo-dashboard — หมึกเดียวบนแผ่นฉลาก ตาม DESIGN.md
- * หมึก (--yd-ink) = เส้น กรอบ ตัวอักษร · ปากกา (--yd-pen) = ค่าที่เขียนด้วยมือ · ตรายาง (--yd-stamp) = การเตือน การล้ม ความเสี่ยงสูง
+ * ชิ้นส่วนร่วมของทุกหน้าใน /?yolo-dashboard ตาม DESIGN.md
+ * --yd-ink = ตัวอักษร · --yd-accent = พื้นปุ่มหลักและตัวเลือกที่เปิด · --yd-pen = ข้อความเน้น · --yd-stamp = การเตือน การล้ม ความเสี่ยงสูง
  * แต่ละหน้ามีไฟล์ของตัวเองสำหรับส่วนที่ใช้หน้าเดียว ไฟล์นี้มีเฉพาะส่วนที่หลายหน้าใช้
  */
 .yd {
   min-height: 100vh;
-  background: var(--yd-fiber), var(--yd-paper);
+  background: var(--yd-paper);
   color: var(--yd-ink);
 }
 
 .yd :focus-visible {
-  outline: 3px solid var(--yd-pen);
+  outline: 2px solid var(--yd-pen);
   outline-offset: 2px;
 }
 
-/* ข้อความรองพิมพ์ด้วยหมึกเต็มเหมือนข้อความหลัก (One Ink Rule ใน DESIGN.md) แยกด้วยขนาด ไม่ใช่ด้วยการทำให้จาง
-   หมึกจาง 72% เหลือคอนทราสต์ราว 3.5:1 ต่ำกว่า WCAG AA ที่ข้อความ 14px ต้องได้ 4.5:1 */
+/* ข้อความรอง: --yd-muted ผ่าน 4.5:1 ทั้งสองธีม ห้ามทำให้จางกว่านี้ด้วย opacity */
 .yd-muted {
-  color: var(--yd-ink);
+  color: var(--yd-muted);
 }
 
 .yd-fine {
   margin: 0;
-  color: var(--yd-ink);
+  color: var(--yd-muted);
   font-size: 14px;
   line-height: 1.5;
   text-wrap: pretty;
 }
 
 .yd-mono {
-  font-family: ui-monospace, Consolas, monospace;
+  font-family: var(--yd-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -42,12 +41,12 @@
 .yd-empty {
   margin: 0;
   padding: 28px 18px;
-  color: var(--yd-ink);
+  color: var(--yd-muted);
   text-align: center;
 }
 
 /* ---------- หัวหน้า ---------- */
-/* ปิดด้วยเส้นหมึก 2px ห่าง 18px เหมือนหัวหน้าของ /?dashboard และหัวหน้าภาพรวม (.yd-dash-head) */
+/* ปิดด้วยเส้นบาง ห่าง 18px เหมือนหัวหน้าของ /?dashboard และหัวหน้าภาพรวม (.yd-dash-head) */
 .yd-page-head {
   display: flex;
   flex-wrap: wrap;
@@ -55,7 +54,7 @@
   justify-content: space-between;
   gap: 16px 28px;
   padding-bottom: 18px;
-  border-bottom: 2px solid var(--yd-ink);
+  border-bottom: 1px solid var(--yd-line);
 }
 
 .yd-page-title {
@@ -63,7 +62,7 @@
 }
 
 .yd-page-head h1 {
-  font: 700 clamp(28px, 3vw, 40px)/1.25 var(--yd-display);
+  font: 600 clamp(28px, 3vw, 40px)/1.25 var(--yd-display);
 }
 
 .yd-page-head p {
@@ -89,8 +88,8 @@
   gap: 6px;
   min-height: 44px;
   padding: 0 18px;
-  border: 2px solid var(--yd-ink);
-  border-radius: 0;
+  border: 1px solid var(--yd-line-strong);
+  border-radius: 999px;
   cursor: pointer;
   font: 600 16px/1 var(--yd-display);
   text-decoration: none;
@@ -99,8 +98,8 @@
 }
 
 .yd-btn {
-  background: var(--yd-ink);
-  color: var(--yd-paper);
+  background: var(--yd-accent);
+  color: var(--yd-on-accent);
 }
 
 .yd-btn:hover:not(:disabled) {
@@ -113,10 +112,14 @@
   color: var(--yd-ink);
 }
 
-.yd-btn-line:hover:not(:disabled),
+.yd-btn-line:hover:not(:disabled) {
+  background: var(--yd-raised);
+  color: var(--yd-ink);
+}
+
 .yd-btn-line[aria-pressed='true'] {
-  background: var(--yd-ink);
-  color: var(--yd-paper);
+  background: var(--yd-accent);
+  color: var(--yd-on-accent);
 }
 
 /* ปุ่มเปิดปิดที่ปิดอยู่: ชี้แล้วแค่แรเงา ถ้าทึบ กดปิดแล้วปุ่มยังดูเหมือนเปิดจนกว่าจะเลื่อนเมาส์ออก */
@@ -132,7 +135,7 @@
   font-size: 14px;
 }
 
-/* ลบ/ทำลาย: ตรายางแดง ใช้กับคำสั่งที่ย้อนกลับไม่ได้เท่านั้น */
+/* ลบ/ทำลาย: สีแดง ใช้กับคำสั่งที่ย้อนกลับไม่ได้เท่านั้น */
 .yd-btn-line.is-danger {
   border-color: var(--yd-stamp);
   color: var(--yd-stamp);
@@ -164,8 +167,7 @@
 .yd-ledger {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  border-top: 2px solid var(--yd-ink);
-  border-left: 2px solid var(--yd-ink);
+  gap: 12px;
 }
 
 .yd-ledger-cell {
@@ -174,10 +176,9 @@
   gap: 6px;
   min-height: 96px;
   padding: 16px 20px;
-  border: 0;
-  border-right: 2px solid var(--yd-ink);
-  border-bottom: 2px solid var(--yd-ink);
-  background: transparent;
+  border: 1px solid var(--yd-line);
+  border-radius: 20px;
+  background: var(--yd-surface);
   color: var(--yd-ink);
   text-align: left;
 }
@@ -192,12 +193,12 @@
 }
 
 .yd-ledger-cell[aria-pressed='true'] {
-  background: var(--yd-ink);
-  color: var(--yd-paper);
+  background: var(--yd-accent);
+  color: var(--yd-on-accent);
 }
 
 .yd-ledger-value {
-  font: 700 34px/1.1 var(--yd-display);
+  font: 600 34px / 1.1 var(--yd-display);
   font-variant-numeric: tabular-nums;
 }
 
@@ -210,13 +211,20 @@
 }
 
 .yd-ledger-label {
-  font: 600 15px/1.3 var(--yd-display);
+  color: var(--yd-muted);
+  font: 500 14px/1.35 var(--yd-display);
 }
 
-/* ---------- แผงบนฉลาก ---------- */
+.yd-ledger-cell[aria-pressed='true'] .yd-ledger-label {
+  color: inherit;
+}
+
+/* ---------- แผง ---------- */
 .yd-panel {
   min-width: 0;
-  border: 2px solid var(--yd-ink);
+  border: 1px solid var(--yd-line);
+  background: var(--yd-surface);
+  border-radius: 20px;
 }
 
 .yd-panel-head {
@@ -225,18 +233,18 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px 20px;
-  padding: 12px 18px;
-  background: var(--yd-ink);
-  color: var(--yd-paper);
+  padding: 16px 20px 4px;
+  background: transparent;
+  color: var(--yd-ink);
 }
 
 .yd-panel-head h2 {
-  font: 700 18px/1.3 var(--yd-display);
+  font: 600 18px/1.3 var(--yd-display);
 }
 
 .yd-panel-head .yd-fine,
 .yd-panel-head .yd-muted {
-  color: var(--yd-paper);
+  color: var(--yd-muted);
 }
 
 .yd-panel-body {
@@ -253,7 +261,7 @@
   align-items: flex-end;
   gap: 12px 16px;
   padding: 14px 18px;
-  border-bottom: 1.5px solid var(--yd-ink);
+  border-bottom: 1px solid var(--yd-line);
 }
 
 .yd-toolbar-end {
@@ -271,14 +279,14 @@
 .yd .yd-input {
   min-height: 42px;
   padding: 6px 12px;
-  border: 1.5px solid var(--yd-ink);
-  border-radius: 0;
+  border: 1px solid var(--yd-line-strong);
+  border-radius: 12px;
   background-color: var(--yd-paper);
   color: var(--yd-ink);
   font: 400 16px/1.4 var(--yd-form);
 }
 
-/* ค่าเดียวกับ placeholder ของ index.css (88% หมึก ราว 4.8:1) */
+/* ค่าเดียวกับ placeholder ของ index.css */
 .yd .yd-input::placeholder {
   color: color-mix(in srgb, var(--yd-ink) 88%, var(--yd-paper));
 }
@@ -287,27 +295,26 @@
 .yd-segment {
   display: inline-flex;
   flex-wrap: wrap;
-  border: 2px solid var(--yd-ink);
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--yd-line-strong);
+  border-radius: 22px;
 }
 
 .yd-segment button {
-  min-height: 38px;
+  min-height: 36px;
   padding: 0 14px;
   border: 0;
-  border-right: 1.5px solid var(--yd-ink);
+  border-radius: 999px;
   background: transparent;
   color: var(--yd-ink);
   cursor: pointer;
   font: 600 15px/1 var(--yd-display);
 }
 
-.yd-segment button:last-child {
-  border-right: 0;
-}
-
 .yd-segment button.is-on {
-  background: var(--yd-ink);
-  color: var(--yd-paper);
+  background: var(--yd-accent);
+  color: var(--yd-on-accent);
 }
 
 /* ---------- ตาราง ---------- */
@@ -323,8 +330,9 @@
 
 .yd-table th {
   padding: 12px 14px;
-  border-bottom: 2px solid var(--yd-ink);
-  font: 700 14px/1.3 var(--yd-display);
+  border-bottom: 1px solid var(--yd-line);
+  color: var(--yd-muted);
+  font: 500 14px/1.3 var(--yd-display);
   text-align: left;
   white-space: nowrap;
 }
@@ -361,13 +369,14 @@
 .yd-callout {
   margin: 0;
   padding: 12px 16px;
-  border: 1.5px dashed var(--yd-ink);
+  border: 1px dashed var(--yd-line);
+  border-radius: 14px;
   font-size: 15px;
 }
 
 .yd-callout.is-warn {
-  border-color: var(--yd-stamp);
-  color: var(--yd-stamp);
+  border-color: var(--yd-warn);
+  color: var(--yd-warn);
 }
 
 /* ข้อความ PDPA ท้ายหน้า เหมือน .pdpa-note ของหน้าเดิม */
@@ -375,16 +384,18 @@
   margin: 0;
   padding: 12px 16px;
   border: 1px solid var(--yd-stamp);
+  border-radius: 14px;
   color: var(--yd-stamp);
   font-size: 14px;
 }
 
-/* ---------- ระดับความเสี่ยง: สูง = ตรายางทึบ, ปานกลาง = ตรายางเส้น, ต่ำ = หมึกเส้น ---------- */
+/* ---------- ระดับความเสี่ยง: สูง = แดงทึบ, ปานกลาง = กรอบอำพัน, ต่ำ = กรอบบาง ---------- */
 .yd-level {
   display: inline-block;
   padding: 2px 10px;
-  border: 1.5px solid var(--yd-ink);
-  font: 700 14px/1.4 var(--yd-display);
+  border: 1px solid var(--yd-line);
+  border-radius: 999px;
+  font: 600 14px/1.4 var(--yd-display);
   white-space: nowrap;
 }
 
@@ -395,20 +406,22 @@
 }
 
 .yd-level.is-medium {
-  border-color: var(--yd-stamp);
-  color: var(--yd-stamp);
+  border-color: var(--yd-warn);
+  color: var(--yd-warn);
 }
 
 /* ---------- แท่งสัดส่วน ---------- */
 .yd-meter {
-  height: 10px;
-  border: 1.5px solid var(--yd-ink);
+  height: 8px;
+  overflow: hidden;
+  background: var(--yd-raised);
+  border-radius: 999px;
 }
 
 .yd-meter > i {
   display: block;
   height: 100%;
-  background: var(--yd-ink);
+  background: var(--yd-accent);
 }
 
 .yd-meter.is-alert > i {
@@ -429,15 +442,16 @@
 
 .yd-toast {
   padding: 12px 16px;
-  border: 2px solid var(--yd-ink);
-  background: var(--yd-paper);
+  border: 1px solid var(--yd-line);
+  border-radius: 14px;
+  background: var(--yd-raised);
   color: var(--yd-ink);
   font: 600 15px/1.4 var(--yd-display);
 }
 
 .yd-toast.is-success {
-  background: var(--yd-ink);
-  color: var(--yd-paper);
+  background: var(--yd-accent);
+  color: var(--yd-on-accent);
 }
 
 .yd-toast.is-warning,

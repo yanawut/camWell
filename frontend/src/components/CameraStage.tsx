@@ -26,6 +26,7 @@ import {
   maxPeopleFor,
   type DetectionMode,
 } from '../lib/multiPerson'
+import { clampSimPeople, drawOffice, OfficeSimulator, SIM_FRAME } from '../lib/officeSimulator'
 import { nextCachedPoseResult } from '../lib/poseResultCache'
 import { shouldProcessPose } from '../lib/poseThrottle'
 import { updateInferenceEma } from '../lib/inferenceTiming'
@@ -33,7 +34,7 @@ import { enrollPerson, identifyFace } from '../services/faceEnrollment'
 import { loadPostureBaseline, savePostureBaseline } from '../services/postureBaselineStore'
 import { datasetRecorder } from '../services/datasetRecorder'
 import { endPresence, startPresence } from '../services/presence'
-import { playAlertBeep, playFallAlarm } from '../services/beep'
+import { playFallAlarm } from '../services/beep'
 import type { Point, PostureBaseline, PostureFeatures, PostureThresholds } from '../types/posture'
 import type { BreakThresholds, DistanceThresholds, FatigueThresholds } from '../types/wellbeing'
 import type { EnrolledPerson } from '../types/identity'
@@ -183,6 +184,9 @@ export default function CameraStage({
   const webcamRef = useRef<Webcam>(null)
   const imgRef = useRef<HTMLImageElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const simCanvasRef = useRef<HTMLCanvasElement>(null)
+  const simulatorRef = useRef<OfficeSimulator | null>(null)
+  const isSim = cameraSource.kind === 'sim'
 
   const {
     landmarkerRef,
@@ -551,7 +555,6 @@ export default function CameraStage({
         person.fatigueState = fatigueStep.state
         if (fatigueStep.startedEvent) {
           p.onAlertStart(tagEvent(fatigueStep.startedEvent, person, p.cameraId, p.cameraLabel))
-          if (p.soundEnabled) playAlertBeep()
         }
         if (fatigueStep.endedEvent) p.onAlertEnd(tagEvent(fatigueStep.endedEvent, person, p.cameraId, p.cameraLabel))
 
@@ -569,7 +572,6 @@ export default function CameraStage({
         person.distanceState = distStep.state
         if (distStep.startedEvent) {
           p.onAlertStart(tagEvent(distStep.startedEvent, person, p.cameraId, p.cameraLabel))
-          if (p.soundEnabled) playAlertBeep()
         }
         if (distStep.endedEvent) p.onAlertEnd(tagEvent(distStep.endedEvent, person, p.cameraId, p.cameraLabel))
 
@@ -670,20 +672,32 @@ export default function CameraStage({
       setCameraError(null)
     }
 
+    // Simulator: วาดห้องจำลองเป็นภาพ และใช้ landmark ของคนจำลองแทนผลจากโมเดล
+    let simulator: OfficeSimulator | null = null
+    if (p.cameraSource.kind === 'sim') {
+      const count = clampSimPeople(p.cameraSource.simPeople)
+      simulator = simulatorRef.current
+      if (simulator?.people.length !== count) simulator = simulatorRef.current = new OfficeSimulator(count)
+      simulator.step(now, p.postureThresholds.sustainedMs)
+      const simCtx = simCanvasRef.current?.getContext('2d')
+      if (simCtx) drawOffice(simCtx, simulator)
+    }
+
     // แหล่งภาพปัจจุบัน: video element หรือ img element (MJPEG จากกล้อง IP หรือเฟรมจาก go2rtc)
     const source: HTMLVideoElement | HTMLImageElement | null =
       p.cameraSource.kind === 'local' ? (webcamRef.current?.video ?? null) : imgRef.current
     const isVideoSource = source instanceof HTMLVideoElement
 
-    if (!source || !canvas) return
+    if (!canvas || (!source && !simulator)) return
 
-    const sourceReady = isVideoSource
-      ? source.readyState >= 2
-      : (source as HTMLImageElement).complete && (source as HTMLImageElement).naturalWidth > 0
-    if (!sourceReady) return
-
-    const frameWidth = isVideoSource ? source.videoWidth : (source as HTMLImageElement).naturalWidth
-    const frameHeight = isVideoSource ? source.videoHeight : (source as HTMLImageElement).naturalHeight
+    let frameWidth = SIM_FRAME.width
+    let frameHeight = SIM_FRAME.height
+    if (source && !simulator) {
+      const sourceReady = isVideoSource ? source.readyState >= 2 : (source as HTMLImageElement).complete
+      if (!sourceReady) return
+      frameWidth = isVideoSource ? source.videoWidth : (source as HTMLImageElement).naturalWidth
+      frameHeight = isVideoSource ? source.videoHeight : (source as HTMLImageElement).naturalHeight
+    }
     if (frameWidth === 0 || frameHeight === 0) return
 
     if (canvas.width !== frameWidth || canvas.height !== frameHeight) {
@@ -699,7 +713,7 @@ export default function CameraStage({
     // ถ้าเคยเจอปัญหา CORS กับแหล่งภาพนี้มาแล้ว หยุดลองซ้ำทุกเฟรม (กัน error สแปม) จนกว่าจะเปลี่ยนแหล่งกล้อง
     const perfNow = performance.now()
     const shouldRunPose = shouldProcessPose({
-      hasLandmarker: !!landmarker,
+      hasLandmarker: !!simulator || !!landmarker,
       sourceErrorSticky: sourceErrorStickyRef.current,
       perfNow,
       lastPoseRunAt: lastPoseRunAtRef.current,
@@ -708,7 +722,11 @@ export default function CameraStage({
       lastVideoTime: lastVideoTimeRef.current,
     })
 
-    if (shouldRunPose && landmarker) {
+    if (shouldRunPose && simulator) {
+      lastPoseRunAtRef.current = perfNow
+      poseResult = { landmarks: simulator.landmarks(), worldLandmarks: [], close: () => {} }
+      latestPoseResultRef.current = poseResult
+    } else if (shouldRunPose && landmarker && source) {
       if (isVideoSource) lastVideoTimeRef.current = source.currentTime
       lastPoseRunAtRef.current = perfNow
       try {
@@ -739,7 +757,8 @@ export default function CameraStage({
         now,
         {
           postureThresholds: p.postureThresholds,
-          postureBaseline: p.postureBaseline,
+          // baseline เป็นของคนจริงหน้ากล้องตัวนี้ ใช้กับคนจำลองไม่ได้
+          postureBaseline: simulator ? null : p.postureBaseline,
           fallThresholds: p.fallThresholds,
           breakThresholds: p.breakThresholds,
         },
@@ -785,7 +804,7 @@ export default function CameraStage({
 
       // Dataset Recorder ใช้เงื่อนไขเดียวกับ calibration: บันทึกเมื่อมีคนเดียวในเฟรมเท่านั้น
       // เพื่อให้ label ที่ผู้ใช้เลือกไม่ปนกับอีกคน และเก็บ raw features ก่อน smoothing ตาม contract ของ dataset
-      if (import.meta.env.DEV && datasetRecorder.isRecording() && engineResult.people.length === 1) {
+      if (import.meta.env.DEV && !simulator && datasetRecorder.isRecording() && engineResult.people.length === 1) {
         for (const enginePerson of engineResult.people) {
           datasetRecorder.add({
             timestamp: now,
@@ -834,7 +853,6 @@ export default function CameraStage({
           postureEventPersonNameRef.current.set(startedEvent.id, startedEvent.personName)
         }
         p.onAlertStart(tagByTrack(item.trackId, startedEvent))
-        if (p.soundEnabled) playAlertBeep()
       }
       for (const item of engineResult.endedEvents) {
         const rememberedName = postureEventPersonNameRef.current.get(item.event.id)
@@ -890,7 +908,6 @@ export default function CameraStage({
           getBreakReminderLabel(p.multiCameraMode, p.cameraLabel),
           engineResult.breakDue.continuousMinutes,
         )
-        if (p.soundEnabled) playAlertBeep()
       }
 
       recomputeAlertUi()
@@ -903,6 +920,8 @@ export default function CameraStage({
 
     // --- ตรวจใบหน้าแบบ throttled (fatigue / distance / identity) ---
     if (
+      source &&
+      !simulator &&
       p.faceFeaturesEnabled &&
       faceStatus === 'ready' &&
       !sourceErrorStickyRef.current &&
@@ -1026,6 +1045,15 @@ export default function CameraStage({
             }}
             className="camera-video"
           />
+        ) : isSim ? (
+          <canvas
+            ref={simCanvasRef}
+            width={SIM_FRAME.width}
+            height={SIM_FRAME.height}
+            className="camera-video"
+            role="img"
+            aria-label="ภาพจำลองห้องทำงาน"
+          />
         ) : cameraSource.kind === 'go2rtc' ? (
           // src ตั้งจาก effect ของ WebSocket ทีละเฟรม (blob URL เป็น origin เดียวกัน ไม่ต้องใช้ crossOrigin)
           <img key={`${cameraId}:${cameraSource.go2rtcUrl}`} ref={imgRef} alt="ภาพจาก go2rtc" className="camera-video" />
@@ -1060,30 +1088,36 @@ export default function CameraStage({
         {cameraSource.kind === 'go2rtc' && cameraSource.go2rtcUrl && !go2rtcDirectUrl && (
           <div className="camera-status-banner banner-error">ลิงก์ go2rtc ต้องมี ?src= เช่น http://host:1984/stream.html?src=กล้อง</div>
         )}
-        {poseStatus === 'loading' && <div className="camera-status-banner">กำลังโหลดโมเดล Pose Landmarker...</div>}
-        {poseStatus === 'error' && <div className="camera-status-banner banner-error">{poseError}</div>}
-        {faceStatus === 'error' && <div className="camera-status-banner banner-error">{faceError}</div>}
+        {!isSim && poseStatus === 'loading' && <div className="camera-status-banner">กำลังโหลดโมเดล Pose Landmarker...</div>}
+        {!isSim && poseStatus === 'error' && <div className="camera-status-banner banner-error">{poseError}</div>}
+        {!isSim && faceStatus === 'error' && <div className="camera-status-banner banner-error">{faceError}</div>}
         {cameraError && <div className="camera-status-banner banner-error">{cameraError}</div>}
         {isAlerting && <div className="camera-status-banner banner-alert"><WarnGlyph size={16} />{alertBannerText}</div>}
         {overlay}
       </div>
       <p className="current-issue">
-        ตรวจพบในเฟรม: {peopleCount} คน (รองรับสูงสุด {formatMaxPeople(maxPeopleFor(detectionMode))} คน) · Pose ใช้เวลา ~{poseInferenceMs} ms/ครั้ง
+        {isSim ? `ภาพจำลอง · ตรวจพบในเฟรม: ${peopleCount} คน` : <>ตรวจพบในเฟรม: {peopleCount} คน (รองรับสูงสุด {formatMaxPeople(maxPeopleFor(detectionMode))} คน) · Pose ใช้เวลา ~{poseInferenceMs} ms/ครั้ง</>}
       </p>
-      <button
-        type="button"
-        className="secondary-button"
-        onClick={handleCalibratePosture}
-        disabled={isCalibratingPosture}
-      >
-        {isCalibratingPosture
-          ? 'กำลัง Calibrate...'
-          : postureBaseline
-            ? 'Calibrate ท่านั่งดีใหม่'
-            : 'Calibrate ท่านั่งดี (แนะนำให้ทำก่อนใช้งาน)'}
-      </button>
+      {isSim ? (
+        <button type="button" className="secondary-button" onClick={() => simulatorRef.current?.triggerFall()}>
+          จำลองการล้ม 1 คน
+        </button>
+      ) : (
+        <button
+          type="button"
+          className="secondary-button"
+          onClick={handleCalibratePosture}
+          disabled={isCalibratingPosture}
+        >
+          {isCalibratingPosture
+            ? 'กำลัง Calibrate...'
+            : postureBaseline
+              ? 'Calibrate ท่านั่งดีใหม่'
+              : 'Calibrate ท่านั่งดี (แนะนำให้ทำก่อนใช้งาน)'}
+        </button>
+      )}
       {calibrationMessage && <p className="panel-note">{calibrationMessage}</p>}
-      {faceFeaturesEnabled && (
+      {faceFeaturesEnabled && !isSim && (
         <>
           <button type="button" className="secondary-button" onClick={handleCalibrate} disabled={!hasFaceSignal}>
             Calibrate ระยะนั่ง (ของคนที่ใกล้กล้องที่สุด) เป็นค่ามาตรฐาน

@@ -23,7 +23,7 @@ import { errorText } from './errorText'
 import { LedgerCell, PageHead, SortTable, type Column } from './ui'
 import './yd-reports.css'
 
-// หมึกเดียว: สามท่าทางแยกด้วยลายเส้น ไม่ใช่สี
+// สามท่าทางแยกด้วยทั้งสีและลายเส้น
 type LineStyle = 'solid' | 'dashed' | 'dotted'
 const STATE_LINE: Record<PersonState, LineStyle> = { sitting: 'solid', standing: 'dashed', walking: 'dotted' }
 

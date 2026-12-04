@@ -21,7 +21,7 @@ interface MarkProps {
   small?: boolean
 }
 
-/** ช่องสี่เหลี่ยมพิมพ์ + รอยปากกาวาดเป็นเส้น (ไม่ใช่ไอคอนสำเร็จรูป) */
+/** จุดสถานะกลม: ว่าง / ติ๊ก / เตือน / คลี่คลาย */
 export function Mark({ state, order, label, small = false }: MarkProps) {
   const style = order === undefined ? undefined : ({ '--yd-order': order } as CSSProperties)
   const a11y = label === '' ? { 'aria-hidden': true as const } : { role: 'img', 'aria-label': label ?? MARK_LABELS[state] }
@@ -30,24 +30,24 @@ export function Mark({ state, order, label, small = false }: MarkProps) {
     <span className={className} style={style} {...a11y}>
       {state === 'tick' && (
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path pathLength={1} d="M3.6 13.2c1.9 1.4 3.6 3.4 5.1 6.1C11.4 12.6 15.6 6.9 21.4 2.2" />
+          <path pathLength={1} d="M4 12.5l5.5 5.5L20 6.5" />
         </svg>
       )}
       {state === 'ring' && (
-        <svg viewBox="0 0 40 40" aria-hidden="true">
-          <path pathLength={1} d="M22.5 4.2c8.6.6 14.2 6.4 13.4 14.6-.8 8.6-8.4 15.4-17.2 14.8C10 33 4.6 27 5.4 19.2 6.2 10.8 12.6 4.4 21 3.9c1.6 0 3 .3 4.4.8" />
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path pathLength={1} d="M12 4v9.5M12 19.5v.01" />
         </svg>
       )}
       {state === 'strike' && (
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path pathLength={1} d="M2.5 13.4c5.6-1.2 12.4-2.2 19-2.6" />
+          <path pathLength={1} d="M4 12h16" />
         </svg>
       )}
     </span>
   )
 }
 
-/** เครื่องหมายความล้า "Zz" วาดเป็นเส้นปากกา (ไม่ใช่ตัวอักษรพิมพ์) */
+/** เครื่องหมายความล้า "Zz" วาดเป็นเส้น */
 export function ZzMark({ label }: { label?: string }) {
   const a11y = label === undefined || label === '' ? { 'aria-hidden': true as const } : { role: 'img', 'aria-label': label }
   return (
@@ -128,4 +128,9 @@ export function StopGlyph({ size = 16 }: { size?: number }) {
 
 export function RecordGlyph({ size = 16 }: { size?: number }) {
   return <Glyph size={size} className="yd-inline-glyph"><circle cx="12" cy="12" r="6" fill="currentColor" /></Glyph>
+}
+
+/** เครื่องหมาย Camwell: วงเลนส์กล้อง */
+export function LogoGlyph({ size = 18 }: { size?: number }) {
+  return <Glyph size={size}><path d="M17.5 7.2a7.2 7.2 0 1 0 0 9.6" strokeWidth="3" /><circle cx="12.4" cy="12" r="1.4" fill="currentColor" /></Glyph>
 }

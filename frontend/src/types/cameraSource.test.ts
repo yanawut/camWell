@@ -21,6 +21,8 @@ describe('restoreCameraSource', () => {
   it('keeps supported sources', () => {
     const source: CameraSource = { kind: 'go2rtc', go2rtcUrl: 'http://go2rtc.local:1984/stream.html?src=front' }
     expect(restoreCameraSource(source)).toBe(source)
+    const sim: CameraSource = { kind: 'sim', simPeople: 4 }
+    expect(restoreCameraSource(sim)).toBe(sim)
   })
 
   it('falls back to the local camera for a saved RTSP source', () => {

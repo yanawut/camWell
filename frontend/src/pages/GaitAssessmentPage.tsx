@@ -64,7 +64,8 @@ function loadSavedCameraSlots(): CameraSlot[] {
           typeof item.id === 'string' &&
           typeof item.label === 'string' &&
           !!item.source &&
-          typeof item.source.kind === 'string',
+          typeof item.source.kind === 'string' &&
+          item.source.kind !== 'sim', // คนจำลองมีแค่ในหน้าที่ใช้ CameraStage
       )
       .map((slot) => ({ ...slot, source: restoreCameraSource(slot.source) }))
   } catch {

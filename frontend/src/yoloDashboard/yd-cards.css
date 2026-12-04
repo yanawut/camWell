@@ -1,0 +1,81 @@
+/* สำเนาของ envelope/cards.css สำหรับหน้า YOLO */
+/*
+ * การ์ดทุกใบ: ชี้เมาส์แล้วยกนูนขึ้นและขอบเรืองแสงเขียว การ์ดที่มีการล้มหรือเสี่ยงสูงเรืองแดงแทน
+ * ขอบเรืองเป็น box-shadow เส้นขอบเดิมที่บอกสถานะจึงยังอยู่ และขยายขึ้นจากขอบล่าง เมาส์ที่ขอบการ์ดจึงไม่ทำให้กระพริบ
+ * แผงใหญ่เลื่อนขึ้น 3px แทนการขยาย เพราะแผงที่ยาวมากขยายแล้วเนื้อหาจะเลื่อนหนีเมาส์
+ * ชี้การ์ดย่อยที่อยู่ในแผง: เด่นเฉพาะการ์ดย่อย
+ */
+@media screen and (hover: hover) {
+  :root :is(
+    .yd-ledger-cell,
+    .yd-reports-card
+  ) {
+    --card-lift: 1.025;
+    --card-rise: 0px;
+  }
+
+  :root :is(
+    .yd-panel,
+    .yd-dash-room,
+    .yd-dash-camera
+  ) {
+    --card-lift: 1;
+    --card-rise: -3px;
+  }
+
+  :root :is(.yd-reports-card) {
+    --card-lift: 1.012;
+  }
+
+  :root :is(
+    .yd-ledger-cell,
+    .yd-reports-card,
+    .yd-panel,
+    .yd-dash-room,
+    .yd-dash-camera
+  ) {
+    --card-glow: var(--yd-glow);
+    transform-origin: 50% 100%;
+    transition: scale 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), translate 0.24s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.24s ease, border-color 0.16s ease,
+      background-color 0.16s ease;
+  }
+
+  :root :is(.yd-dash-room.is-fall, .yd-reports-card.is-high, .yd-reports-card.is-fell) {
+    --card-glow: var(--yd-stamp);
+  }
+
+  :root :is(
+    .yd-ledger-cell,
+    .yd-reports-card,
+    .yd-panel,
+    .yd-dash-room,
+    .yd-dash-camera
+  ):hover {
+    scale: var(--card-lift);
+    translate: 0 var(--card-rise);
+    box-shadow:
+      0 0 0 1.5px var(--card-glow),
+      0 0 26px -2px color-mix(in srgb, var(--card-glow) 45%, transparent),
+      0 22px 40px -18px rgb(0 0 0 / 0.55);
+  }
+
+  :root :is(.yd-panel):has(:is(.yd-reports-card):hover):hover {
+    translate: none;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root :is(
+    .yd-ledger-cell,
+    .yd-reports-card,
+    .yd-panel,
+    .yd-dash-room,
+    .yd-dash-camera
+  ) {
+    --card-lift: 1;
+    --card-rise: 0px;
+    transition: none;
+  }
+}

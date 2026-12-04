@@ -1,30 +1,27 @@
 /*
- * ฐานของทุกหน้า: โลกภาพ "ซองยาประจำออฟฟิศ" (token อยู่ใน envelope/envelope.css ที่ :root)
- * token ชุดเดิม (--bg, --text, --accent, ...) ยังมีไว้ให้ CSS เดิมใช้ได้ แต่ชี้ไปที่ค่าของซองยาทั้งหมด
- * ธีมมืดไม่ต้องกำหนดซ้ำ: --rx-* พิมพ์กลับสีเองที่ :root[data-theme='dark']
+ * ฐานของทุกหน้า (token อยู่ใน envelope/envelope.css ที่ :root ดู DESIGN.md)
+ * token ชุดเดิม (--bg, --text, --accent, ...) ยังมีไว้ให้ CSS เดิมใช้ได้ แต่ชี้ไปที่ --rx-* ทั้งหมด
  */
 :root {
   --bg: var(--rx-paper);
-  --panel-bg: var(--rx-paper);
-  /* เส้นคั่นบาง (แถวตาราง ช่องแบ่ง) — กรอบหลักของแผงใช้ --rx-ink โดยตรง */
-  --border: var(--rx-rule-soft);
-  /* หมึกเดียว: ข้อความรองใช้หมึกเดียวกัน แยกลำดับด้วยขนาดและน้ำหนักแทนสีจาง */
+  --panel-bg: var(--rx-surface);
+  --border: var(--rx-line);
   --text: var(--rx-ink);
-  --text-muted: var(--rx-ink);
-  --accent: var(--rx-ink);
-  --accent-fill: var(--rx-ink);
-  --on-accent: var(--rx-paper);
+  --text-muted: var(--rx-muted);
+  /* --accent ใช้กับข้อความและเส้น, --accent-fill ใช้กับพื้นที่มีตัวอักษร --on-accent ทับ */
+  --accent: var(--rx-pen);
+  --accent-fill: var(--rx-accent);
+  --on-accent: var(--rx-on-accent);
   --focus-ring: var(--rx-pen);
-  /* สถานะ: เรียบร้อย = ปากกาน้ำเงิน, เตือน/อันตราย = แดงตรายาง */
   --good: var(--rx-pen);
-  --warn: var(--rx-stamp);
+  --warn: var(--rx-warn);
   --danger: var(--rx-stamp);
   --font-body: var(--rx-form);
   --font-heading: var(--rx-display);
   color-scheme: light;
   font: 16px/1.55 var(--font-body);
   color: var(--text);
-  background: var(--rx-fiber), var(--rx-paper);
+  background: var(--rx-paper);
 }
 
 :root[data-theme='dark'] {
@@ -38,7 +35,7 @@
 body {
   margin: 0;
   min-width: 320px;
-  background: var(--rx-fiber), var(--rx-paper);
+  background: var(--rx-paper);
   color: var(--rx-ink);
 }
 
@@ -49,7 +46,8 @@ h4,
 h5,
 h6 {
   font-family: var(--font-heading);
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 #root {
@@ -64,7 +62,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 3px solid var(--focus-ring);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -72,19 +70,19 @@ textarea {
   background: color-mix(in srgb, var(--rx-pen) 28%, transparent);
 }
 
-/* ---------- ช่องกรอกแบบพิมพ์: กรอบหมึกเหลี่ยม พื้นกระดาษ ---------- */
+/* ---------- ช่องกรอก ---------- */
 input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
 select,
 textarea {
-  border: 1.5px solid var(--rx-ink);
-  border-radius: 0;
-  background-color: var(--rx-paper);
+  border: 1px solid var(--rx-line-strong);
+  border-radius: 12px;
+  background-color: var(--rx-surface);
   color: var(--rx-ink);
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: color-mix(in srgb, var(--rx-ink) 88%, var(--rx-paper));
+  color: var(--rx-muted);
 }
 
 input:disabled,
@@ -94,36 +92,38 @@ button:disabled {
   cursor: not-allowed;
 }
 
-/* ช่องติ๊กทุกช่องเป็นช่องพิมพ์ + รอยติ๊กปากกาน้ำเงิน (ยังเป็น checkbox จริง) */
+/* ช่องติ๊ก: พื้นมะนาว เครื่องหมายเข้ม (เหมือนกันทั้งสองธีม) */
 input[type='checkbox'] {
   flex: none;
   width: 20px;
   height: 20px;
   margin: 0;
-  border: 2px solid var(--rx-ink);
-  border-radius: 0;
-  background: transparent no-repeat center / 17px 17px;
+  border: 1.5px solid var(--rx-line-strong);
+  border-radius: 6px;
+  background: transparent no-repeat center / 14px 14px;
   cursor: pointer;
   vertical-align: middle;
   appearance: none;
 }
 
 input[type='checkbox']:checked {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.6 13.2c1.9 1.4 3.6 3.4 5.1 6.1C11.4 12.6 15.6 6.9 21.4 2.2' fill='none' stroke='%231f3fbf' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  border-color: var(--rx-on-accent);
+  background-color: var(--rx-accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5.5 5.5L20 6.5' fill='none' stroke='%230b100d' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 :root[data-theme='dark'] input[type='checkbox']:checked {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.6 13.2c1.9 1.4 3.6 3.4 5.1 6.1C11.4 12.6 15.6 6.9 21.4 2.2' fill='none' stroke='%23b4c3ff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  border-color: var(--rx-accent);
 }
 
 input[type='checkbox']:disabled {
   opacity: 0.45;
 }
 
-/* radio และ slider คงรูปแบบมาตรฐาน (ผู้ใช้คุ้น) แต่ใช้สีหมึก */
+/* radio และ slider คงรูปแบบมาตรฐาน (ผู้ใช้คุ้น) แต่ใช้สีเน้น */
 input[type='radio'],
 input[type='range'] {
-  accent-color: var(--rx-ink);
+  accent-color: var(--rx-pen);
 }
 
 /* ตัวเลขในตารางและสถิติเรียงหลักตรงกัน */
@@ -150,7 +150,7 @@ label:has(> input[type='checkbox']) {
   padding-block: 6px;
 }
 
-/* ปุ่มเลือกไฟล์ของเบราว์เซอร์ = ปุ่มรองกรอบหมึก */
+/* ปุ่มเลือกไฟล์ของเบราว์เซอร์ = ปุ่มรอง */
 input[type='file'] {
   color: var(--rx-ink);
 }
@@ -158,9 +158,9 @@ input[type='file'] {
 input[type='file']::file-selector-button {
   min-height: 36px;
   margin-right: 10px;
-  border: 2px solid var(--rx-ink);
-  border-radius: 0;
-  padding: 0 12px;
+  border: 1px solid var(--rx-line-strong);
+  border-radius: 999px;
+  padding: 0 14px;
   background: transparent;
   color: var(--rx-ink);
   cursor: pointer;
@@ -168,15 +168,14 @@ input[type='file']::file-selector-button {
 }
 
 input[type='file']::file-selector-button:hover {
-  background: var(--rx-ink);
-  color: var(--rx-paper);
+  background: var(--rx-raised);
 }
 
-/* radio: วงหมึกพิมพ์ (กลับสีเองในธีมมืด) จุดในเป็นหมึกทึบเมื่อเลือก — คงรูปวงกลมตามแบบแผนของ radio */
+/* radio */
 input[type='radio'] {
   flex: none;
   margin: 0;
-  border: 2px solid var(--rx-ink);
+  border: 1.5px solid var(--rx-line-strong);
   border-radius: 50%;
   background: transparent;
   cursor: pointer;
@@ -185,7 +184,7 @@ input[type='radio'] {
 }
 
 input[type='radio']:checked {
-  background: radial-gradient(circle, var(--rx-ink) 0 4px, transparent 4.5px);
+  background: radial-gradient(circle, var(--rx-pen) 0 4px, transparent 4.5px);
 }
 
 input[type='radio']:disabled {

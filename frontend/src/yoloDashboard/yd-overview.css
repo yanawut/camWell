@@ -9,8 +9,9 @@
   display: inline-flex;
   align-items: center;
   padding: 3px 10px;
-  border: 1.5px solid var(--yd-ink);
-  font: 700 13px/1.4 var(--yd-display);
+  border: 1px solid var(--yd-line);
+  border-radius: 999px;
+  font: 600 13px/1.4 var(--yd-display);
 }
 
 .yd-overview-badge.is-alert {
@@ -48,7 +49,7 @@
   min-width: 0;
   flex-direction: column;
   overflow: hidden;
-  border-right: 2px solid var(--yd-ink);
+  border-right: 1px solid var(--yd-line);
 }
 
 .yd-overview-plan-tools {
@@ -120,14 +121,15 @@
 }
 
 .yd-overview-id {
-  fill: var(--yd-paper);
-  stroke: currentColor;
+  fill: var(--yd-surface);
+  stroke: var(--yd-pen);
   stroke-width: 2;
 }
 
 .yd-overview-id-text {
   fill: currentColor;
-  font: 700 11px var(--yd-display);
+  color: var(--yd-ink);
+  font: 600 11px var(--yd-display);
   dominant-baseline: central;
   text-anchor: middle;
 }
@@ -147,7 +149,7 @@
 @container (max-width: 780px) {
   .yd-overview-plan {
     border-right: 0;
-    border-bottom: 2px solid var(--yd-ink);
+    border-bottom: 1px solid var(--yd-line);
   }
 }
 
@@ -160,7 +162,7 @@
   font: 400 13px/1.3 var(--yd-form);
 }
 
-/* วงแดงล้นกล่องออกมาตามแบบรอยปากกา เว้นระยะให้ไม่ทับคำ */
+/* ย่อจุดสถานะให้พอดีบรรทัดเล็ก */
 .yd-overview-check {
   display: inline-flex;
   align-items: center;
@@ -185,7 +187,7 @@
   justify-content: space-between;
   gap: 10px 16px;
   padding: 14px 20px;
-  border-bottom: 2px solid var(--yd-ink);
+  border-bottom: 1px solid var(--yd-line);
 }
 
 .yd-overview-camera-head h2 {
@@ -204,12 +206,13 @@
   padding: 16px 20px 20px;
 }
 
-/* ยังไม่มีภาพ = หมึกจาง 4% ในกรอบหมึก แคนวาสวาดทับเมื่อภาพมา */
+/* ยังไม่มีภาพ = พื้นจาง แคนวาสวาดทับเมื่อภาพมา */
 .yd-overview-stage {
   position: relative;
   width: 100%;
   overflow: hidden;
-  border: 2px solid var(--yd-ink);
+  border: 1px solid var(--yd-line);
+  border-radius: 16px;
   background: color-mix(in srgb, var(--yd-ink) 4%, transparent);
 }
 
@@ -252,7 +255,7 @@
 .yd-overview-seek {
   min-width: 120px;
   flex: 1 1 200px;
-  accent-color: var(--yd-ink);
+  accent-color: var(--yd-pen);
   cursor: pointer;
 }
 
@@ -273,7 +276,7 @@
 
 .yd-overview-camera-body > .yd-overview-source:not(:first-child) {
   padding-top: 14px;
-  border-top: 2px dashed var(--yd-rule-soft);
+  border-top: 1px dashed var(--yd-rule-soft);
 }
 
 .yd-overview-source-head {
@@ -286,7 +289,7 @@
 
 .yd-overview-source-head h3 {
   margin: 0;
-  font: 700 17px/1.3 var(--yd-display);
+  font: 600 17px/1.3 var(--yd-display);
 }
 
 .yd-overview-layers {
@@ -298,7 +301,7 @@
 
 .yd-overview-layers h3 {
   margin: 0;
-  font: 700 17px/1.3 var(--yd-display);
+  font: 600 17px/1.3 var(--yd-display);
 }
 
 .yd-overview-row {
@@ -332,8 +335,8 @@
   min-height: 40px;
   margin-right: 12px;
   padding: 0 14px;
-  border: 2px solid var(--yd-ink);
-  border-radius: 0;
+  border: 1px solid var(--yd-line-strong);
+  border-radius: 12px;
   background: transparent;
   color: var(--yd-ink);
   cursor: pointer;
@@ -341,8 +344,8 @@
 }
 
 .yd-overview-file:hover:not(:disabled)::file-selector-button {
-  background: var(--yd-ink);
-  color: var(--yd-paper);
+  background: var(--yd-raised);
+  color: var(--yd-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

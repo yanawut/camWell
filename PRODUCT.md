@@ -59,5 +59,5 @@ Camwell watches office workers through cameras and raises an alert when a health
 ## Accessibility & Inclusion
 
 - Thai-first typography and copy. Text must render Thai script well, and labels must hold up when Thai runs longer than English.
-- Alerts use both colour (red frames and banners) and sound. Never rely on colour alone, and keep the sound mutable.
+- Alerts show on screen with colour plus text or an icon, never colour alone. Only falls play a sound, and it stays mutable.
 - No formal WCAG level has been chosen yet.

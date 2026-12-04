@@ -6,6 +6,8 @@ export type ZoneSeverity = 'none' | 'low' | 'moderate' | 'high'
 
 export interface DailySymptomItem {
   key: string
+  /** emoji ที่สื่อถึงอาการ — ใช้ร่วมกันทั้งการ์ด, PNG และข้อความ LINE */
+  icon: string
   label: string
   valueText: string
   severity: ZoneSeverity
@@ -87,6 +89,7 @@ export function extractPersonDailySymptoms(person: DailyReportPerson): PersonDai
     if (forwardHead > 0) {
       symptoms.push({
         key: 'forward_head',
+        icon: '🙇',
         label: 'ก้มคอ/ยื่นคอ',
         valueText: `${forwardHead} ครั้ง`,
         severity: severityFromCount(forwardHead, 3, 6),
@@ -95,6 +98,7 @@ export function extractPersonDailySymptoms(person: DailyReportPerson): PersonDai
     if (slouching > 0) {
       symptoms.push({
         key: 'slouching',
+        icon: '🪑',
         label: 'หลังค่อม/โน้มตัว',
         valueText: `${slouching} ครั้ง`,
         severity: severityFromCount(slouching, 3, 6),
@@ -103,6 +107,7 @@ export function extractPersonDailySymptoms(person: DailyReportPerson): PersonDai
     if (leaning > 0) {
       symptoms.push({
         key: 'leaning',
+        icon: '⚖️',
         label: 'นั่งเอียงข้าง',
         valueText: `${leaning} ครั้ง`,
         severity: severityFromCount(leaning, 2, 5),
@@ -111,6 +116,7 @@ export function extractPersonDailySymptoms(person: DailyReportPerson): PersonDai
   } else {
     symptoms.push({
       key: 'posture_total',
+      icon: '🧍',
       label: 'ท่าทางไม่เหมาะสม',
       valueText: `${postureTotal} ครั้ง`,
       severity: severityFromCount(postureTotal, 3, 6),
@@ -121,6 +127,7 @@ export function extractPersonDailySymptoms(person: DailyReportPerson): PersonDai
   if (eyeTotal > 0) {
     symptoms.push({
       key: 'eye_fatigue',
+      icon: '👀',
       label: 'ใกล้จอ / ตาล้า',
       valueText: `${eyeTotal} ครั้ง`,
       severity: headSev,
@@ -130,6 +137,7 @@ export function extractPersonDailySymptoms(person: DailyReportPerson): PersonDai
   if (longestMin > 0) {
     symptoms.push({
       key: 'prolonged_sitting',
+      icon: '⏱️',
       label: 'นั่งต่อเนื่องนานสุด',
       valueText: `${longestMin} นาที`,
       severity: prolongedSev,
@@ -139,6 +147,7 @@ export function extractPersonDailySymptoms(person: DailyReportPerson): PersonDai
   if (person.byCategory.fall > 0) {
     symptoms.push({
       key: 'fall',
+      icon: '🚨',
       label: 'ตรวจพบหกล้ม/หลุดเฟรม',
       valueText: `${person.byCategory.fall} ครั้ง`,
       severity: 'high',

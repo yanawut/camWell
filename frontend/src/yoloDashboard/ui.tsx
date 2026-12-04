@@ -45,7 +45,7 @@ export function LedgerCell({
   )
 }
 
-/** ช่องติ๊กแบบพิมพ์บนฉลาก — ข้างในเป็น checkbox จริง (กดด้วยคีย์บอร์ดได้ โปรแกรมอ่านหน้าจออ่านได้) */
+/** ช่องติ๊กกลม — ข้างในเป็น checkbox จริง (กดด้วยคีย์บอร์ดได้ โปรแกรมอ่านหน้าจออ่านได้) */
 export function PrintedCheckbox({
   checked,
   onChange,
@@ -116,7 +116,7 @@ export interface Column<T> {
   cell: (row: T) => ReactNode
 }
 
-/** ตารางที่กดหัวคอลัมน์เพื่อเรียงได้ — rowClass ใช้ทำแถวการล้มเป็นสีตรายาง */
+/** ตารางที่กดหัวคอลัมน์เพื่อเรียงได้ — rowClass ใช้ทำแถวการล้มเป็นสีแดง */
 export function SortTable<T>({
   rows,
   columns,

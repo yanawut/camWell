@@ -16,24 +16,24 @@
 /* --- utilities --- */
 .dc-row { display: flex; align-items: center; }
 .dc-col { display: flex; flex-direction: column; }
-.dc-mono { font-family: ui-monospace, Consolas, monospace; }
-.dc-mono-11 { font: 500 11px/1 ui-monospace, Consolas, monospace; }
+.dc-mono { font-family: var(--rx-mono); }
+.dc-mono-11 { font: 500 11px/1 var(--rx-mono); }
 .dc-muted { color: var(--text-muted); }
 .dc-muted-12 { font-size: 12px; color: var(--text-muted); }
 .dc-text { color: var(--text); }
 .dc-w500 { font-weight: 500; }
-.dc-dot { width: 7px; height: 7px; border-radius: 0; flex-shrink: 0; display: inline-block; }
+.dc-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
 .dc-dot-8 { width: 8px; height: 8px; }
 .dc-dot-6 { width: 6px; height: 6px; }
 .dc-badge {
-  font: 600 10px/1 ui-monospace, Consolas, monospace;
+  font: 600 10px/1 var(--rx-mono);
   padding: 4px 6px;
-  border-radius: 0;
+  border-radius: 999px;
   background: var(--text);
   color: var(--rx-paper);
   letter-spacing: 0.06em;
 }
-.dc-badge-sm { font-size: 9px; padding: 3px 4px; border-radius: 0; }
+.dc-badge-sm { font-size: 9px; padding: 3px 4px; border-radius: 999px; }
 
 /* --- sidebar --- */
 .dc-aside {
@@ -61,7 +61,7 @@
   width: 40px;
   height: 40px;
   place-items: center;
-  border-radius: 0;
+  border-radius: 14px;
   background: color-mix(in srgb, var(--rx-ink) 7%, var(--rx-paper));
   color: var(--rx-paper);
   font-size: 22px;
@@ -78,7 +78,7 @@
   width: 100%;
   text-align: left;
   border: none;
-  border-radius: 0;
+  border-radius: 999px;
   padding: 9px 12px;
   font: inherit;
   font-size: 14px;
@@ -108,7 +108,7 @@
 .dc-service-body { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .dc-service-head { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; }
 .dc-service-detail {
-  font: 10.5px/1.4 ui-monospace, Consolas, monospace;
+  font: 10.5px/1.4 var(--rx-mono);
   color: var(--text-muted);
   overflow-wrap: anywhere;
 }
@@ -126,13 +126,13 @@
   align-items: center;
   min-height: 38px;
   margin-top: 8px;
-  border: 1px solid var(--rx-ink);
-  border-radius: 0;
+  border: 1px solid var(--rx-line);
+  border-radius: 999px;
   padding: 0 10px;
   color: var(--rx-ink);
   text-decoration: none;
 }
-.dc-back-link:hover { background: var(--rx-ink); color: var(--rx-paper); }
+.dc-back-link:hover { background: var(--rx-raised); color: var(--rx-ink); }
 .dc-kv { display: flex; flex-direction: column; gap: 1px; }
 .dc-kv .dc-mono { overflow-wrap: anywhere; }
 
@@ -157,12 +157,12 @@
   display: flex;
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 999px;
   padding: 2px;
 }
 .dc-segment button {
   border: none;
-  border-radius: 0;
+  border-radius: 999px;
   padding: 5px 10px;
   font: inherit;
   font-size: 12px;
@@ -180,7 +180,7 @@
   gap: 6px;
   padding: 5px 10px;
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 999px;
   font-size: 12px;
 }
 
@@ -197,7 +197,7 @@
 .dc-main .break-banner { margin: 0; }
 .dc-stack { display: flex; flex-direction: column; gap: 20px; }
 .dc-stack[hidden] { display: none; }
-.dc-card { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 0; }
+.dc-card { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 20px; }
 .dc-pad { padding: 16px 18px; }
 .dc-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
 .dc-h2 { margin: 0; font-size: 15px; }
@@ -208,10 +208,10 @@
 .dc-warn-note {
   margin: 0;
   font-size: 12px;
-  color: var(--rx-stamp);
+  color: var(--rx-warn);
   background: var(--rx-paper);
-  border: 1px solid var(--rx-stamp);
-  border-radius: 0;
+  border: 1px solid var(--rx-warn);
+  border-radius: 14px;
   padding: 8px 10px;
 }
 .dc-btn {
@@ -219,7 +219,7 @@
   background: var(--rx-paper);
   color: var(--text);
   padding: 6px 12px;
-  border-radius: 0;
+  border-radius: 999px;
   cursor: pointer;
   font-size: 13px;
 }
@@ -241,7 +241,7 @@
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   background: var(--panel-bg);
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 16px;
   overflow: hidden;
 }
 .dc-stat {
@@ -252,7 +252,7 @@
   border-right: 1px solid var(--border);
 }
 .dc-stat:last-child { border-right: none; }
-.dc-stat-value { font: 600 26px/1.2 ui-monospace, Consolas, monospace; }
+.dc-stat-value { font: 600 26px/1.2 var(--rx-mono); }
 .dc-stat-unit { font-size: 14px; color: var(--text-muted); }
 
 /* --- monitor layout --- */
@@ -270,7 +270,7 @@
   background: transparent;
   color: var(--text);
   padding: 8px 14px;
-  border-radius: 0;
+  border-radius: 16px;
   cursor: pointer;
   font-size: 13px;
 }
@@ -287,11 +287,11 @@
   border-bottom: 1px solid var(--border);
 }
 .dc-tag {
-  font: 500 11px/1 ui-monospace, Consolas, monospace;
+  font: 500 11px/1 var(--rx-mono);
   color: var(--text-muted);
   padding: 4px 6px;
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 999px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -303,9 +303,9 @@
 .dc-cam .privacy-note { margin: 0; }
 .dc-cam .secondary-button { font-size: 13px; }
 .dc-cam .posture-monitor > .secondary-button:first-of-type {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--rx-paper);
+  border-color: var(--rx-accent);
+  background: var(--rx-accent);
+  color: var(--rx-on-accent);
 }
 /* ชิปอยู่บนสุด — ดันแบนเนอร์แจ้งเตือนของ CameraStage ลงมาใต้ชิป */
 .dc-cam .banner-alert { top: 44px; }
@@ -316,11 +316,11 @@
 }
 .dc-chips { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; gap: 6px; flex-wrap: wrap; }
 .dc-chip {
-  font: 500 11px/1 ui-monospace, Consolas, monospace;
-  color: var(--rx-paper);
-  background: color-mix(in srgb, var(--rx-ink) 85%, transparent);
+  font: 500 11px/1 var(--rx-mono);
+  color: var(--rx-on-overlay);
+  background: var(--rx-overlay);
   padding: 5px 7px;
-  border-radius: 0;
+  border-radius: 999px;
 }
 .dc-chip-rec { font-weight: 600; background: var(--danger); padding: 5px 8px; }
 .dc-features {
@@ -332,11 +332,11 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1px;
   background: color-mix(in srgb, var(--rx-paper) 12%, transparent);
-  border-radius: 0;
+  border-radius: 14px;
   overflow: hidden;
 }
 .dc-feature {
-  background: color-mix(in srgb, var(--rx-ink) 90%, transparent);
+  background: var(--rx-overlay);
   padding: 7px 9px;
   display: flex;
   flex-direction: column;
@@ -344,13 +344,13 @@
   min-width: 0;
 }
 .dc-feature-key {
-  font: 10px/1.2 ui-monospace, Consolas, monospace;
+  font: 10px/1.2 var(--rx-mono);
   color: var(--rx-ink);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.dc-feature-value { font: 600 14px/1.2 ui-monospace, Consolas, monospace; color: var(--rx-paper); }
+.dc-feature-value { font: 600 14px/1.2 var(--rx-mono); color: var(--rx-ink); }
 .dc-cam-info {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -363,15 +363,15 @@
 .dc-toggle-row { display: flex; gap: 4px; flex-wrap: wrap; }
 .dc-toggle {
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 999px;
   padding: 5px 10px;
-  font: 500 12px/1.2 ui-monospace, Consolas, monospace;
+  font: 500 12px/1.2 var(--rx-mono);
   cursor: pointer;
   background: var(--rx-paper);
   color: var(--text);
 }
 .dc-toggle-sm { padding: 5px 9px; font-size: 11px; }
-.dc-toggle.on { background: var(--text); color: var(--rx-paper); border-color: var(--text); }
+.dc-toggle.on { background: var(--rx-accent); color: var(--rx-on-accent); border-color: var(--rx-accent); }
 .dc-toggle:disabled { cursor: not-allowed; }
 .dc-rec-box {
   display: flex;
@@ -380,15 +380,15 @@
   gap: 12px;
   padding: 12px 14px;
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 14px;
   background: var(--rx-paper);
 }
-.dc-rec-count { font: 600 22px/1.2 ui-monospace, Consolas, monospace; }
+.dc-rec-count { font: 600 22px/1.2 var(--rx-mono); }
 .dc-rec-btn {
   border: none;
   color: var(--rx-paper);
   padding: 9px 14px;
-  border-radius: 0;
+  border-radius: 999px;
   cursor: pointer;
   font-size: 13px;
   font-weight: 600;
@@ -399,10 +399,10 @@
 .dc-pre {
   margin: 0;
   padding: 12px 14px;
-  background: var(--rx-ink);
+  background: var(--rx-raised);
   color: var(--rx-ink);
-  border-radius: 0;
-  font: 11px/1.6 ui-monospace, Consolas, monospace;
+  border-radius: 14px;
+  font: 11px/1.6 var(--rx-mono);
   overflow: auto;
 }
 
@@ -432,11 +432,11 @@
   background: var(--rx-paper);
   color: var(--text);
   padding: 5px 12px;
-  border-radius: 0;
+  border-radius: 999px;
   cursor: pointer;
   font-size: 12px;
 }
-.dc-filter.on { background: var(--text); color: var(--rx-paper); border-color: var(--text); }
+.dc-filter.on { background: var(--text); color: var(--rx-on-accent); border-color: var(--text); }
 .dc-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .dc-table th {
   text-align: left;
@@ -453,7 +453,7 @@
 .dc-table th:last-child,
 .dc-table td:last-child { padding-right: 18px; }
 .dc-table tbody tr:hover { background: var(--rx-paper); }
-.dc-cat { font-size: 12px; padding: 2px 8px; border-radius: 0; white-space: nowrap; }
+.dc-cat { font-size: 12px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
 .dc-table-foot {
   margin: 0;
   padding: 12px 18px;
@@ -476,7 +476,7 @@
 .dc-slider-foot {
   display: flex;
   justify-content: space-between;
-  font: 11px/1 ui-monospace, Consolas, monospace;
+  font: 11px/1 var(--rx-mono);
   color: var(--text-muted);
 }
 
@@ -488,7 +488,7 @@
   padding: 12px 16px;
   border: 1px solid var(--rx-stamp);
   background: var(--rx-paper);
-  border-radius: 0;
+  border-radius: 14px;
   font-size: 13px;
   color: var(--rx-stamp);
 }
@@ -521,44 +521,40 @@
   .dc-main { padding: 16px 16px 32px; }
 }
 
-/* =====================================================================
- * ซองยา: Console (MediaPipe และ YOLO)
- * แถบข้าง = คอลัมน์พิมพ์บนกระดาษ คั่นด้วยเส้นหมึกหนา; ส่วนชื่อด้านบนเป็นแผ่นหมึกแบบแถบหัวซอง
- * สถานะ (จุด/ข้อความ) อยู่บนกระดาษ: ปกติ = น้ำเงินปากกา, เตือน/ผิดพลาด = แดง
- * ===================================================================== */
+/* ---------- รูปลักษณ์ของ Console (MediaPipe และ YOLO) ---------- */
 .dc-aside {
-  border-right: 2px solid var(--rx-ink);
+  border-right: 1px solid var(--rx-line);
   background: transparent;
   color: var(--rx-ink);
 }
 
 .dc-brand {
-  border-bottom: 0;
-  background: var(--rx-band);
-  color: var(--rx-band-fg);
+  border-bottom: 1px solid var(--rx-line);
+  color: var(--rx-ink);
 }
 
 .dc-brand-name {
-  color: var(--rx-band-fg);
-  font: 700 22px / 1.1 var(--rx-display);
-  letter-spacing: 0.04em;
+  color: var(--rx-ink);
+  font: 600 19px / 1.1 var(--rx-display);
+  letter-spacing: -0.01em;
 }
 
 .dc-brand-copy > span {
-  color: var(--rx-band-fg);
-  font-family: var(--rx-display);
+  color: var(--rx-muted);
+  font-family: var(--rx-mono);
 }
 
 .dc-brand-mark {
-  border: 2px solid var(--rx-band-fg);
-  background: transparent;
-  color: var(--rx-band-fg);
+  border: 0;
+  border-radius: 50%;
+  background: var(--rx-accent);
+  color: var(--rx-on-accent);
   font-family: var(--rx-display);
 }
 
 .dc-services,
 .dc-aside-footer {
-  border-color: var(--rx-ink);
+  border-color: var(--rx-line-strong);
 }
 
 .dc-aside .dc-w500,
@@ -568,7 +564,7 @@
 .dc-service-detail,
 .dc-aside-footer,
 .dc-kv {
-  color: var(--rx-ink);
+  color: var(--rx-muted);
 }
 
 .dc-nav-item {
@@ -582,39 +578,41 @@
 }
 
 .dc-nav-item.active {
-  background: var(--rx-ink);
-  color: var(--rx-paper);
+  background: var(--rx-accent);
+  color: var(--rx-on-accent);
 }
 
 .dc-nav-item.active * {
-  color: var(--rx-paper);
+  color: var(--rx-on-accent);
 }
 
 .dc-back-link {
-  border: 2px solid var(--rx-ink);
+  border: 1px solid var(--rx-line);
+  border-radius: 999px;
   font-family: var(--rx-display);
   font-weight: 600;
 }
 
 /* หัวหน้า console */
 .dc-header {
-  border-bottom: 2px solid var(--rx-ink);
-  background: var(--rx-fiber), var(--rx-paper);
+  border-bottom: 1px solid var(--rx-line);
+  background: var(--rx-paper);
 }
 
 .dc-card {
-  border: 2px solid var(--rx-ink);
-  background: transparent;
+  border: 1px solid var(--rx-line);
+  border-radius: 20px;
+  background: var(--rx-surface);
 }
 
 .dc-h2 {
-  font: 700 18px / 1.3 var(--rx-display);
+  font: 600 18px / 1.3 var(--rx-display);
 }
 
 .dc-badge {
-  border-radius: 0;
-  background: var(--rx-ink);
-  color: var(--rx-paper);
+  border-radius: 999px;
+  background: var(--rx-accent);
+  color: var(--rx-on-accent);
 }
 
 /* --- สลับ engine (MediaPipe ↔ YOLO) — อยู่ใต้ brand ของทั้งสอง console --- */
@@ -624,15 +622,16 @@
   flex-direction: column;
   gap: 6px;
 }
-.dc-engine .dc-segment { background: transparent; border: 2px solid var(--rx-ink); }
+.dc-engine .dc-segment { background: transparent; border: 1px solid var(--rx-line-strong); border-radius: 999px; }
 .dc-engine .dc-segment button { flex: 1; color: var(--rx-ink); }
-.dc-engine .dc-segment button.active { background: var(--rx-ink); color: var(--rx-paper); box-shadow: none; }
+.dc-engine .dc-segment button.active { background: var(--rx-accent); color: var(--rx-on-accent); box-shadow: none; }
 .dc-engine .dc-segment button:not(.active):hover:not(:disabled) { background: color-mix(in srgb, var(--rx-ink) 8%, transparent); color: var(--rx-ink); }
-.dc-engine .dc-muted-12 { color: var(--rx-ink); }
+.dc-engine .dc-muted-12 { color: var(--rx-muted); }
 
-/* ---------- ซองยา: ปุ่ม แผงสถิติ และตัวเลือกใน console ---------- */
+/* ---------- ปุ่ม แผงสถิติ และตัวเลือกใน console ---------- */
 .dc-segment {
-  border: 2px solid var(--rx-ink);
+  border: 1px solid var(--rx-line-strong);
+  border-radius: 999px;
   background: transparent;
   padding: 0;
 }
@@ -644,8 +643,8 @@
 }
 
 .dc-segment button.active {
-  background: var(--rx-ink);
-  color: var(--rx-paper);
+  background: var(--rx-accent);
+  color: var(--rx-on-accent);
 }
 
 .dc-segment button:not(.active):hover:not(:disabled) {
@@ -654,7 +653,8 @@
 
 .dc-btn {
   min-height: 36px;
-  border: 2px solid var(--rx-ink);
+  border: 1px solid var(--rx-line-strong);
+  border-radius: 999px;
   background: transparent;
   color: var(--rx-ink);
   font-family: var(--rx-display);
@@ -662,20 +662,22 @@
 }
 
 .dc-btn:hover:not(:disabled) {
-  background: var(--rx-ink);
-  color: var(--rx-paper);
+  background: var(--rx-raised);
+  color: var(--rx-ink);
 }
 
 .dc-pill {
-  border: 1.5px solid var(--rx-ink);
+  border: 1px solid var(--rx-line);
+  border-radius: 999px;
   background: transparent;
   font-family: var(--rx-display);
 }
 
-/* แถบสถิติ: แถวเดียวในกรอบหมึก คั่นด้วยเส้นบาง (เหมือนช่องสถิติหน้าอื่น) */
+/* แถบสถิติ: แถวเดียวในการ์ด คั่นด้วยเส้นบาง */
 .dc-statbar {
-  border: 2px solid var(--rx-ink);
-  background: transparent;
+  border: 1px solid var(--rx-line);
+  border-radius: 16px;
+  background: var(--rx-surface);
 }
 
 .dc-stat {
@@ -683,13 +685,13 @@
 }
 
 .dc-cam-head {
-  border-bottom: 2px solid var(--rx-ink);
+  border-bottom: 1px solid var(--rx-line);
 }
 
 .dc-cam .posture-monitor > .secondary-button:first-of-type {
-  border-color: var(--rx-ink);
-  background: var(--rx-ink);
-  color: var(--rx-paper);
+  border-color: var(--rx-accent);
+  background: var(--rx-accent);
+  color: var(--rx-on-accent);
 }
 
 .dc-chip {
@@ -712,6 +714,6 @@
 
 /* ค่าสถิติ: Anuphan ตัวเลขเรียงหลัก (monospace สงวนไว้ให้ค่าดิบ/เส้นทางไฟล์ในบรรทัดเล็ก) */
 .dc-stat-value {
-  font: 700 26px / 1.2 var(--rx-display);
+  font: 500 26px / 1.2 var(--rx-mono);
   font-variant-numeric: tabular-nums;
 }

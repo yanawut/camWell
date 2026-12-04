@@ -148,6 +148,8 @@ function CameraApp() {
         persistCameraSlots(next)
         return next
       })
+      // คนของแหล่งภาพเดิมไม่ได้อยู่หน้าแหล่งภาพใหม่ ถ้าแหล่งใหม่เปิดไม่ได้จะไม่มีใครมาล้างให้
+      setPeopleBySlot((prev) => ({ ...prev, [id]: [] }))
     },
     [persistCameraSlots],
   )
@@ -193,6 +195,13 @@ function CameraApp() {
     backendAlertReporter.reportEnd(event)
   }, [])
 
+  // ภาพจำลอง: แจ้งเตือนบนจอเหมือนกล้องจริง แต่ไม่ส่งไปเก็บใน backend
+  const handleSimAlertStart = useCallback((event: AlertEvent) => setEvents((prev) => [...prev, event]), [])
+  const handleSimAlertEnd = useCallback(
+    (event: AlertEvent) => setEvents((prev) => prev.map((e) => (e.id === event.id ? event : e))),
+    [],
+  )
+
   const handleCalibrateDistance = useCallback((widthPx: number) => {
     setBaselineFaceWidthPx(widthPx)
     localStorage.setItem(BASELINE_STORAGE_KEY, String(widthPx))
@@ -202,7 +211,7 @@ function CameraApp() {
     setBreakMessage(`${personLabel} นั่งต่อเนื่องมาแล้วประมาณ ${continuousMinutes} นาที ลองลุกไปยืดเส้นยืดสายสักครู่นะครับ`)
   }, [])
 
-  const handleFallDetected = useCallback((event: AlertEvent) => {
+  const handleFallDetected = useCallback((event: AlertEvent, simulated = false) => {
     const personLabel = event.personName ?? 'พนักงาน'
     const message =
       event.type === 'fall_suspected_left_frame'
@@ -210,7 +219,7 @@ function CameraApp() {
         : `ตรวจพบว่า ${personLabel} อาจหกล้มหรือตกจากเก้าอี้ — กรุณาตรวจสอบด่วน!`
     setFallAlerts((prev) => [
       ...prev,
-      { id: event.id, message, cameraId: event.cameraId, cameraLabel: event.cameraLabel },
+      { id: event.id, message: simulated ? `(ภาพจำลอง) ${message}` : message, cameraId: event.cameraId, cameraLabel: event.cameraLabel },
     ])
   }, [])
 
@@ -249,10 +258,23 @@ function CameraApp() {
       })
   }, [])
 
+  // สลับระหว่างกล้องจริงกับภาพจำลองต้องเริ่ม CameraStage ใหม่ ไม่งั้นชื่อและการแจ้งเตือนที่ค้างอยู่จะข้ามไปติดอีกฝั่ง
+  const stageKeyFor = (slot: CameraSlot) => `${slot.id}:${slot.source.kind === 'sim' ? 'sim' : 'camera'}`
+  const alertPropsFor = (slot: CameraSlot) => {
+    const sim = slot.source.kind === 'sim'
+    return {
+      cameraLabel: sim ? `${slot.label} (จำลอง)` : slot.label,
+      onAlertStart: sim ? handleSimAlertStart : handleAlertStart,
+      onAlertEnd: sim ? handleSimAlertEnd : handleAlertEnd,
+      onFallDetected: (event: AlertEvent) => handleFallDetected(event, sim),
+    }
+  }
+
   if (IS_DASHBOARD) {
     // Dashboard ห้องทำงาน: ใช้ state/การตรวจจับชุดเดียวกับหน้าหลักทั้งหมด แค่เปลี่ยนวิธีแสดงผลเป็นห้อง pixel art
     const renderCameraStage = (slot: CameraSlot) => (
       <CameraStage
+        key={stageKeyFor(slot)}
         postureThresholds={postureThresholds}
         fatigueThresholds={fatigueThresholds}
         distanceThresholds={distanceThresholds}
@@ -266,13 +288,10 @@ function CameraApp() {
         baselineFaceWidthPx={baselineFaceWidthPx}
         cameraSource={slot.source}
         cameraId={slot.id}
-        cameraLabel={slot.label}
         multiCameraMode={multiCameraMode}
         onCalibrateDistance={handleCalibrateDistance}
-        onAlertStart={handleAlertStart}
-        onAlertEnd={handleAlertEnd}
+        {...alertPropsFor(slot)}
         onBreakDue={handleBreakDue}
-        onFallDetected={handleFallDetected}
         onPeopleUpdate={(summaries) => handlePeopleUpdate(slot.id, summaries)}
         onPersonEnrolled={handlePersonEnrolled}
       />
@@ -299,6 +318,7 @@ function CameraApp() {
     // ส่ง props ชุดเดียวกับหน้าหลักทุกตัว + ของเสริมสำหรับ console (onStats/overlay)
     const renderCameraStage = (slot: CameraSlot, extras: CameraStageExtras) => (
       <CameraStage
+        key={stageKeyFor(slot)}
         postureThresholds={postureThresholds}
         fatigueThresholds={fatigueThresholds}
         distanceThresholds={distanceThresholds}
@@ -312,13 +332,10 @@ function CameraApp() {
         baselineFaceWidthPx={baselineFaceWidthPx}
         cameraSource={slot.source}
         cameraId={slot.id}
-        cameraLabel={slot.label}
         multiCameraMode={multiCameraMode}
         onCalibrateDistance={handleCalibrateDistance}
-        onAlertStart={handleAlertStart}
-        onAlertEnd={handleAlertEnd}
+        {...alertPropsFor(slot)}
         onBreakDue={handleBreakDue}
-        onFallDetected={handleFallDetected}
         onPeopleUpdate={(summaries) => handlePeopleUpdate(slot.id, summaries)}
         onPersonEnrolled={handlePersonEnrolled}
         onStats={extras.onStats}
@@ -409,6 +426,7 @@ function CameraApp() {
                     value={slot.source}
                     onChange={(source) => handleCameraSlotSourceChange(slot.id, source)}
                     title={slot.label}
+                    allowSim
                     headerExtra={
                       cameraSlots.length > 1 ? (
                         <button type="button" className="link-button" onClick={() => handleRemoveCameraSlot(slot.id)}>
@@ -418,6 +436,7 @@ function CameraApp() {
                     }
                   />
                   <CameraStage
+                    key={stageKeyFor(slot)}
                     postureThresholds={postureThresholds}
                     fatigueThresholds={fatigueThresholds}
                     distanceThresholds={distanceThresholds}
@@ -431,13 +450,10 @@ function CameraApp() {
                     baselineFaceWidthPx={baselineFaceWidthPx}
                     cameraSource={slot.source}
                     cameraId={slot.id}
-                    cameraLabel={slot.label}
                     multiCameraMode={multiCameraMode}
                     onCalibrateDistance={handleCalibrateDistance}
-                    onAlertStart={handleAlertStart}
-                    onAlertEnd={handleAlertEnd}
+                    {...alertPropsFor(slot)}
                     onBreakDue={handleBreakDue}
-                    onFallDetected={handleFallDetected}
                     onPeopleUpdate={(summaries) => handlePeopleUpdate(slot.id, summaries)}
                     onPersonEnrolled={handlePersonEnrolled}
                   />

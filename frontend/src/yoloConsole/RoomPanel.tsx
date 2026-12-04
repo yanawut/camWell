@@ -3,7 +3,7 @@ import { usePersistentState } from '../hooks/usePersistentState'
 import { useWellnessSettings } from './store'
 import { useYoloLive } from './useYoloLive'
 import type { LiveAlert, LivePerson, WellCheck, WellnessSettings } from './types'
-import { alarm, audioReady, CATEGORIES, CATEGORY_TEXT, chime, isTestMode, liveDuration, personName, unlockAudio } from './wellness'
+import { alarm, audioReady, CATEGORIES, CATEGORY_TEXT, isTestMode, liveDuration, personName, unlockAudio } from './wellness'
 
 const STATE_TEXT: Record<string, string> = { sitting: 'นั่ง', standing: 'ยืน', walking: 'เดิน' }
 const POSTURE_TEXT: Record<string, string> = { neck: 'ก้มคอ/ยื่นคอ', hunch: 'หลังค่อม', lean: 'นั่งเอียง' }
@@ -13,21 +13,17 @@ const NO_ALERTS: LiveAlert[] = []
 const NO_PEOPLE: LivePerson[] = []
 
 
-/** เสียงเมื่อมีการเตือนใหม่: เสียงสั้นสองโน้ต หรือถ้าเป็นการล้ม เสียงเตือนดังซ้ำจนกว่าจะกดรับทราบ */
+/** เสียงเตือนเฉพาะการล้ม ดังซ้ำจนกว่าจะกดรับทราบ (อาการอื่นเตือนบนจออย่างเดียว) */
 function useAlertSounds(alerts: LiveAlert[], acked: Set<string>, muted: boolean) {
   const seen = useRef(new Set<string>())
   useEffect(() => {
     let fall = false
-    let other = false
     for (const a of alerts) {
       if (seen.current.has(a.id)) continue
       seen.current.add(a.id)
       if (a.category === 'fall') fall = true
-      else other = true
     }
-    if (muted) return
-    if (fall) alarm()
-    else if (other) chime()
+    if (fall && !muted) alarm()
   }, [alerts, muted])
 
   const urgent = !muted && alerts.some((a) => a.category === 'fall' && !acked.has(a.id))
@@ -71,8 +67,8 @@ export function RoomPanel() {
           <button
             type="button"
             className="dc-btn yc-icon-btn"
-            aria-label={muted ? 'เปิดเสียงเตือน' : 'ปิดเสียงเตือน'}
-            title={muted ? 'เปิดเสียงเตือน' : 'ปิดเสียงเตือน'}
+            aria-label={muted ? 'เปิดเสียงเตือนหกล้ม' : 'ปิดเสียงเตือนหกล้ม'}
+            title={muted ? 'เปิดเสียงเตือนหกล้ม' : 'ปิดเสียงเตือนหกล้ม'}
             onClick={() => {
               void unlockAudio().then(() => setTick((n) => n + 1))
               setMuted(!muted)

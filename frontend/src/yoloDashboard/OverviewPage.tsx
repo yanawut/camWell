@@ -30,7 +30,7 @@ import { PrintedCheckbox } from './ui'
 import { usePersistentState } from './usePersistentState'
 import './yd-overview.css'
 
-// ภาพรวม (/?yolo-dashboard): หน้าตาเดียวกับ /?dashboard — ผังห้องลายเส้นหมึกคู่กับตารางคนในห้อง
+// ภาพรวม (/?yolo-dashboard): หน้าตาเดียวกับ /?dashboard — ผังห้องคู่กับตารางคนในห้อง
 // แต่ทุกอย่างมาจาก yolo-backend แบบหน้าหลักของ /?yolo-console
 
 const ROOM_TITLE = 'ห้องทำงานหลัก (MAIN OFFICE)'
@@ -175,7 +175,7 @@ export default function OverviewPage() {
         <div className="yd-dash-checks">
           <PrintedCheckbox checked={showCameras} onChange={setShowCameras}>แสดงภาพตัวอย่างกล้อง</PrintedCheckbox>
           <div className="yd-overview-sound">
-            <PrintedCheckbox checked={!muted} onChange={(on) => setMuted(!on)}>เสียงเตือน</PrintedCheckbox>
+            <PrintedCheckbox checked={!muted} onChange={(on) => setMuted(!on)}>เสียงเตือนหกล้ม</PrintedCheckbox>
             {!muted && !audioReady() && <span className="yd-fine">คลิกหน้าเว็บเพื่อเปิดเสียง</span>}
           </div>
         </div>

@@ -1,11 +1,11 @@
 /*
- * Dashboard ห้องทำงาน (/?dashboard) — โลกภาพซองยา (token และชิ้นส่วนร่วมอยู่ใน envelope/envelope.css)
- * หมึกเขียวสีเดียวสำหรับทุกเส้นและตัวพิมพ์, ปากกาน้ำเงินสำหรับชื่อที่เขียนมือ, สีแดงเฉพาะการเตือนและการล้ม
+ * Dashboard ห้องทำงาน (/?dashboard) (token และชิ้นส่วนร่วมอยู่ใน envelope/envelope.css)
+ * มะนาว = คนและค่าที่เน้น, สีแดงเฉพาะการเตือนและการล้ม
  */
 .dash {
   min-height: calc(100vh - 64px);
   padding-top: 12px;
-  background: var(--rx-fiber), var(--rx-paper);
+  background: var(--rx-paper);
   color: var(--rx-ink);
   font: 400 16px/1.6 var(--rx-form);
 }
@@ -16,20 +16,6 @@
   font-family: var(--rx-display);
   font-weight: 700;
   text-wrap: balance;
-}
-
-/* รอยปรุฉีกใต้แถบหัวซอง เหมือนหน้าแรก */
-/* เว้นด้วย padding ของ .dash ไม่ใช่ margin ของรอยปรุ — margin จะทะลุออกนอก .dash แล้วเห็นพื้นหลังของ body */
-.dash-perf {
-  width: min(100%, 1600px);
-  margin: 0 auto;
-  padding: 0 var(--rx-gutter);
-}
-
-.dash-perf::before {
-  display: block;
-  border-top: 2px dashed var(--rx-rule-soft);
-  content: '';
 }
 
 .dash-sheet {
@@ -64,7 +50,7 @@
 }
 
 .dash-fall-copy strong {
-  font: 700 22px/1.3 var(--rx-display);
+  font: 600 22px/1.3 var(--rx-display);
 }
 
 .dash-fall-copy span {
@@ -81,19 +67,19 @@
   min-height: 44px;
   padding: 0 18px;
   border: 2px solid var(--rx-paper);
-  border-radius: 0;
+  border-radius: 999px;
   cursor: pointer;
-  font: 700 16px/1 var(--rx-display);
+  font: 600 16px/1 var(--rx-display);
   white-space: nowrap;
 }
 
-/* "รับทราบเหตุการณ์" = ตรายางประทับรับทราบ: พื้นกระดาษ กรอบคู่ เอียงเล็กน้อย */
+/* "รับทราบเหตุการณ์": ปุ่มทึบบนแถบแดง */
 .dash-fall-actions .dash-fall-ack {
   padding: 4px;
-  border-radius: 6px;
+  border-radius: 999px;
   background: var(--rx-paper);
   color: var(--rx-stamp);
-  transform: rotate(-2deg);
+  transform: none;
   transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease;
 }
 
@@ -102,17 +88,17 @@
   align-items: center;
   min-height: 34px;
   padding: 0 14px;
-  border: 1.5px solid var(--rx-stamp);
-  border-radius: 3px;
+  border: 1px solid var(--rx-stamp);
+  border-radius: 999px;
 }
 
 .dash-fall-ack:hover {
   background: color-mix(in srgb, var(--rx-paper) 88%, var(--rx-stamp));
-  transform: rotate(-1deg) translateY(1px);
+  transform: none;
 }
 
 .dash-fall-ack:active {
-  transform: rotate(-1deg) translateY(2px) scale(0.98);
+  transform: scale(0.98);
 }
 
 .dash-fall-where {
@@ -132,7 +118,7 @@
   justify-content: space-between;
   gap: 16px 40px;
   padding-bottom: 18px;
-  border-bottom: 2px solid var(--rx-ink);
+  border-bottom: 1px solid var(--rx-line);
 }
 
 .dash-head-title {
@@ -157,16 +143,18 @@
   align-items: center;
   gap: 8px;
   padding: 3px 10px;
-  border: 1.5px solid var(--rx-ink);
-  font: 700 13px/1.4 var(--rx-display);
+  border: 1px solid var(--rx-line);
+  border-radius: 999px;
+  font: 600 13px/1.4 var(--rx-display);
   letter-spacing: 0.08em;
 }
 
-/* จุดพิมพ์สี่เหลี่ยมกะพริบช้า ๆ บอกว่าหน้านี้อัปเดตสด (มุมมนสงวนไว้ให้ตรายาง) */
+/* จุดกะพริบช้า ๆ บอกว่าหน้านี้อัปเดตสด */
 .dash-live-dot {
   width: 8px;
   height: 8px;
-  background: var(--rx-ink);
+  border-radius: 50%;
+  background: var(--rx-pen);
   animation: dash-live 1.8s ease-in-out infinite;
 }
 
@@ -215,7 +203,7 @@
 }
 
 .dash-check input:focus-visible + .rx-box {
-  outline: 3px solid var(--rx-pen);
+  outline: 2px solid var(--rx-pen);
   outline-offset: 3px;
 }
 
@@ -263,15 +251,18 @@
   gap: 28px;
 }
 
-/* ห้อง = ส่วนพิมพ์บนแผ่นเดียวกัน กรอบหมึก 2px; ห้องที่มีคนล้มกรอบแดงหนา */
+/* ห้อง = การ์ดหนึ่งใบ; ห้องที่มีคนล้มกรอบแดงหนา */
 .dash-room {
   container-type: inline-size;
-  border: 2px solid var(--rx-ink);
+  border: 1px solid var(--rx-line);
+  background: var(--rx-surface);
+  border-radius: 20px;
   scroll-margin-top: 88px;
 }
 
 .dash-room.is-fall {
-  border: 4px solid var(--rx-stamp);
+  border: 2px solid var(--rx-stamp);
+  border-radius: 20px;
 }
 
 .dash-room-head {
@@ -280,7 +271,7 @@
   justify-content: space-between;
   gap: 12px 20px;
   padding: 14px 20px;
-  border-bottom: 2px solid var(--rx-ink);
+  border-bottom: 1px solid var(--rx-line);
 }
 
 .dash-room.is-fall .dash-room-head {
@@ -315,11 +306,11 @@
   min-height: 44px;
   padding: 0 18px;
   border: 0;
-  border-radius: 0;
+  border-radius: 999px;
   background: var(--rx-stamp);
   color: var(--rx-paper);
   cursor: pointer;
-  font: 700 16px/1 var(--rx-display);
+  font: 600 16px/1 var(--rx-display);
   white-space: nowrap;
 }
 
@@ -328,11 +319,11 @@
   grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
 }
 
-/* ---------- ผังห้อง (SVG ลายเส้นหมึก) ---------- */
+/* ---------- ผังห้อง (SVG ลายเส้น) ---------- */
 .dash-plan {
   position: relative;
   aspect-ratio: 400 / 250;
-  border-right: 2px solid var(--rx-ink);
+  border-right: 1px solid var(--rx-line);
 }
 
 .dash-plan svg {
@@ -342,7 +333,7 @@
   width: 100%;
   height: 100%;
   overflow: visible;
-  color: var(--rx-ink);
+  color: var(--rx-muted);
 }
 
 .plan-grid line {
@@ -352,8 +343,8 @@
 
 .plan-wall {
   fill: none;
-  stroke: currentColor;
-  stroke-width: 4;
+  stroke: var(--rx-line-strong);
+  stroke-width: 2;
 }
 
 .plan-paper {
@@ -371,9 +362,9 @@
 }
 
 .plan-desk {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
+  fill: var(--rx-raised);
+  stroke: var(--rx-line-strong);
+  stroke-width: 1.2;
 }
 
 .plan-screen {
@@ -382,21 +373,21 @@
 
 .plan-chair {
   fill: none;
-  stroke: var(--rx-rule-soft);
+  stroke: var(--rx-line-strong);
   stroke-width: 1.6;
 }
 
 .plan-shoulders {
-  fill: currentColor;
+  fill: var(--rx-pen);
 }
 
 .plan-head {
-  fill: var(--rx-paper);
-  stroke: currentColor;
+  fill: var(--rx-surface);
+  stroke: var(--rx-pen);
   stroke-width: 2.2;
 }
 
-/* วงแดงรอบคนที่มีอาการค้าง วาดเข้าทีละเส้นแบบปากกา */
+/* วงแดงรอบคนที่มีอาการค้าง วาดเข้าทีละเส้น */
 .plan-ring {
   fill: none;
   stroke: var(--rx-stamp);
@@ -432,8 +423,9 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 0 5px;
-  background: var(--rx-paper);
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--rx-surface);
   transform: translateX(-50%);
   white-space: nowrap;
   transition: opacity 0.7s;
@@ -468,10 +460,11 @@
   height: 20px;
   place-items: center;
   padding: 0 4px;
-  border: 1.5px solid var(--rx-ink);
-  background: var(--rx-paper);
+  border: 1px solid var(--rx-line);
+  border-radius: 14px;
+  background: var(--rx-raised);
   color: var(--rx-ink);
-  font: 700 12px/1 var(--rx-display);
+  font: 500 12px/1 var(--rx-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -495,9 +488,9 @@
 
 .dash-roster caption {
   padding: 12px 18px;
-  background: var(--rx-ink);
-  color: var(--rx-paper);
-  font: 700 17px/1.3 var(--rx-display);
+  background: transparent;
+  color: var(--rx-muted);
+  font: 600 17px/1.3 var(--rx-display);
   text-align: left;
 }
 
@@ -519,7 +512,7 @@
 
 .dash-roster-name {
   display: block;
-  font: 700 17px/1.3 var(--rx-display);
+  font: 600 17px/1.3 var(--rx-display);
 }
 
 .dash-roster-what {
@@ -559,7 +552,7 @@
 
   .dash-plan {
     border-right: 0;
-    border-bottom: 2px solid var(--rx-ink);
+    border-bottom: 1px solid var(--rx-line);
   }
 }
 
@@ -581,11 +574,13 @@
 
 .dash-camera {
   min-width: 0;
-  border: 2px solid var(--rx-ink);
+  border: 1px solid var(--rx-line);
+  background: var(--rx-surface);
+  border-radius: 20px;
   scroll-margin-top: 88px;
 }
 
-/* CameraStage ใช้ร่วมกับหน้าตั้งค่ากล้อง (สไตล์หลักใน App.css) — ใน Dashboard ปรับให้เป็นวัสดุเดียวกับฉลาก
+/* CameraStage ใช้ร่วมกับหน้าตั้งค่ากล้อง (สไตล์หลักใน App.css) — ใน Dashboard ปรับให้เข้ากับการ์ด
    ใช้ :root[data-theme] เพื่อให้ชนะกฎช่องกรอกธีมมืดใน index.css (index.css โหลดก่อนไฟล์นี้) */
 .dash-camera .posture-monitor {
   gap: 12px;
@@ -599,20 +594,21 @@
 
 .dash-camera .camera-frame {
   border: 0;
-  border-bottom: 2px solid var(--rx-ink);
-  border-radius: 0;
-  background: var(--rx-paper);
+  border-bottom: 1px solid var(--rx-line);
+  border-radius: 19px 19px 0 0;
+  background: var(--rx-raised);
   box-shadow: none;
 }
 
 .dash-camera .camera-frame.alerting {
-  border: 4px solid var(--rx-stamp);
+  border: 2px solid var(--rx-stamp);
+  border-radius: 20px;
 }
 
 .dash-camera .camera-status-banner {
-  border-radius: 0;
-  background: var(--rx-ink);
-  color: var(--rx-paper);
+  border-radius: 12px;
+  background: var(--rx-overlay);
+  color: var(--rx-on-overlay);
   font-family: var(--rx-display);
 }
 
@@ -622,8 +618,7 @@
   color: var(--rx-paper);
 }
 
-/* ช่องยืนยัน PDPA: ช่องติ๊กพิมพ์ 26px แบบเดียวกับทั้งหน้า (ยังเป็น checkbox จริง) */
-/* ใน markup ข้อความมาก่อน checkbox — กลับลำดับให้ช่องติ๊กนำหน้าข้อความเหมือนช่องติ๊กอื่นในหน้า */
+/* ช่องยืนยัน PDPA: ใน markup ข้อความมาก่อน checkbox — กลับลำดับให้ช่องติ๊กนำหน้าข้อความเหมือนช่องติ๊กอื่นในหน้า */
 .dash-camera .consent-checkbox {
   display: flex;
   flex-direction: row-reverse;
@@ -634,26 +629,6 @@
   cursor: pointer;
 }
 
-:root[data-theme] .dash-camera .consent-checkbox input[type='checkbox'] {
-  flex: none;
-  width: 26px;
-  height: 26px;
-  margin: 0;
-  border: 2px solid var(--rx-ink);
-  border-radius: 0;
-  background: transparent no-repeat center / 22px 22px;
-  cursor: pointer;
-  appearance: none;
-}
-
-.dash-camera .consent-checkbox input[type='checkbox']:checked {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.6 13.2c1.9 1.4 3.6 3.4 5.1 6.1C11.4 12.6 15.6 6.9 21.4 2.2' fill='none' stroke='%231f3fbf' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
-
-:root[data-theme='dark'] .dash-camera .consent-checkbox input[type='checkbox']:checked {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.6 13.2c1.9 1.4 3.6 3.4 5.1 6.1C11.4 12.6 15.6 6.9 21.4 2.2' fill='none' stroke='%23b4c3ff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
-
 .dash-camera .current-issue {
   color: var(--rx-ink);
   font: 600 14px/1.5 var(--rx-display);
@@ -662,24 +637,23 @@
 .dash-camera .secondary-button {
   min-height: 40px;
   padding: 0 14px;
-  border: 2px solid var(--rx-ink);
-  border-radius: 0;
+  border: 1px solid var(--rx-line-strong);
+  border-radius: 999px;
   background: transparent;
   color: var(--rx-ink);
   font: 600 14px/1.3 var(--rx-display);
 }
 
 .dash-camera .secondary-button:hover:not(:disabled) {
-  border-color: var(--rx-ink);
-  background: var(--rx-ink);
-  color: var(--rx-paper);
+  border-color: var(--rx-line-strong);
+  background: var(--rx-raised);
+  color: var(--rx-ink);
 }
 
 :root[data-theme] .dash-camera .enroll-row input[type='text'] {
   min-height: 40px;
-  border: 0;
-  border-bottom: 1.5px solid var(--rx-ink);
-  border-radius: 0;
+  border: 1px solid var(--rx-line-strong);
+  border-radius: 12px;
   background: transparent;
   color: var(--rx-ink);
   font: 400 15px/1.4 var(--rx-form);
@@ -692,7 +666,7 @@
 .dash-camera .privacy-note,
 .dash-camera .panel-note,
 .dash-camera .consent-checkbox {
-  color: var(--rx-ink);
+  color: var(--rx-muted);
   font-size: 13px;
 }
 
@@ -709,7 +683,9 @@
   align-items: flex-start;
   gap: 14px;
   padding: 16px 18px;
-  border: 2px solid var(--rx-ink);
+  border: 1px solid var(--rx-line);
+  background: var(--rx-surface);
+  border-radius: 20px;
 }
 
 .dash-break > .rx-glyph {
@@ -722,7 +698,7 @@
 }
 
 .dash-break strong {
-  font: 700 18px/1.3 var(--rx-display);
+  font: 600 18px/1.3 var(--rx-display);
 }
 
 .dash-break p {
@@ -736,7 +712,7 @@
   height: 40px;
   place-items: center;
   border: 0;
-  border-radius: 0;
+  border-radius: 999px;
   background: transparent;
   color: var(--rx-ink);
   cursor: pointer;

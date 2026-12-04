@@ -7,9 +7,10 @@
 //              เบราว์เซอร์แสดงผลสตรีมแบบนี้ได้ตรงๆ ผ่าน <img> โดยไม่ต้องมี backend
 //              กล้องที่ส่งแค่ RTSP เบราว์เซอร์เปิดตรงไม่ได้ ให้ go2rtc แปลงภาพแล้วเลือกชนิด 'go2rtc' แทน
 // 'go2rtc'   — ลิงก์ go2rtc: ดึงภาพจาก WebSocket ของ go2rtc ตรงจาก browser
-export type CameraSourceKind = 'local' | 'ip-mjpeg' | 'go2rtc'
+// 'sim'      — Simulator: ห้องและคนจำลอง ไม่ใช้กล้อง ไม่บันทึกลงประวัติ (lib/officeSimulator.ts)
+export type CameraSourceKind = 'local' | 'ip-mjpeg' | 'go2rtc' | 'sim'
 
-const CAMERA_SOURCE_KINDS: readonly CameraSourceKind[] = ['local', 'ip-mjpeg', 'go2rtc']
+const CAMERA_SOURCE_KINDS: readonly CameraSourceKind[] = ['local', 'ip-mjpeg', 'go2rtc', 'sim']
 
 export interface CameraSource {
   kind: CameraSourceKind
@@ -19,6 +20,8 @@ export interface CameraSource {
   ipUrl?: string
   /** สำหรับ kind='go2rtc' — ลิงก์ go2rtc เช่น http://localhost:1984/stream.html?src=กล้อง */
   go2rtcUrl?: string
+  /** สำหรับ kind='sim' — จำนวนคนจำลอง */
+  simPeople?: number
 }
 
 export function normalizeStreamUrl(value: string): string | null {

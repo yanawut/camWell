@@ -7,7 +7,7 @@ import { countLevel, hasFatigue, isAlerting, personWhat, todayCountOf, type Room
 import { PrintedCheckbox, Segment } from './ui'
 import { usePersistentState } from './usePersistentState'
 
-// ผังพื้นห้องจริงเป็นเมตรจาก yolo-backend (ชุดเดียวกับการ์ด Floor plan ของ console) วาดเป็นลายเส้นหมึกแบบผังของ /?dashboard
+// ผังพื้นห้องจริงเป็นเมตรจาก yolo-backend (ชุดเดียวกับการ์ด Floor plan ของ console) วาดเป็นลายเส้นแบบผังของ /?dashboard
 
 /** ด้านที่ยาวกว่าของพื้นห้องยาวเท่านี้ในหน่วยผัง — ขนาดเส้นและเครื่องหมายคนจึงเท่ากับผังของ /?dashboard ทุกขนาดห้อง */
 const PLAN = 400
@@ -53,7 +53,7 @@ function Grid({ w, d, frame }: { w: number; d: number; frame: Frame }) {
   return <g className="yd-plan-grid">{lines}</g>
 }
 
-/** ความหนาแน่น: ช่องหมึกโปร่ง ยิ่งมีคนอยู่นานยิ่งเข้ม */
+/** ความหนาแน่น: ช่องสีโปร่ง ยิ่งมีคนอยู่นานยิ่งเข้ม */
 function HeatCells({ heat, w, d, frame }: { heat: Heat; w: number; d: number; frame: Frame }) {
   const cw = (w * frame.unit) / heat.w
   const ch = (d * frame.unit) / heat.h
@@ -110,7 +110,7 @@ function ObjectMark({ object: o, frame }: { object: LiveObject; frame: Frame }) 
   )
 }
 
-/** วงปากกาแดงรอบคนที่มีการเตือนค้าง — เส้นเดียวกับ OfficeRoom ของ /?dashboard */
+/** วงแดงรอบคนที่มีการเตือนค้าง — เส้นเดียวกับ OfficeRoom ของ /?dashboard */
 function Ring() {
   return (
     <path

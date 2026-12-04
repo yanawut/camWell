@@ -1,9 +1,9 @@
-import { ThemeGlyph } from '../envelope/marks'
+import { LogoGlyph, ThemeGlyph } from '../envelope/marks'
 import { useTheme } from '../hooks/useTheme'
 import '../envelope/envelope.css'
 import './AppNavigation.css'
 
-// แถบเมนูของทุกหน้าในแอป = แถบหัวซองยา (หมึกเขียว ตัวพิมพ์สีกระดาษ; ธีมมืดกลับสี) เหมือนหน้าแรก
+// แถบเมนูของทุกหน้าในระบบ MediaPipe
 
 type Page = 'dashboard' | 'camera' | 'gait' | 'people' | 'alerts' | 'report'
 
@@ -23,7 +23,7 @@ export default function AppNavigation({ active }: { active: Page }) {
   return (
     <header className="rxnav rx-tokens">
       <div className="rxnav-inner">
-        <a className="rxnav-brand" href="./" aria-label="Camwell - กลับหน้าแรก">CAMWELL</a>
+        <a className="rxnav-brand" href="./" aria-label="Camwell - กลับหน้าแรก"><span className="rxnav-logo"><LogoGlyph /></span>Camwell</a>
         <nav className="rxnav-links" aria-label="เมนูหลัก">
           {LINKS.map(({ page, label, href }) => (
             <a key={page} href={href} className={active === page ? 'is-active' : undefined} aria-current={active === page ? 'page' : undefined}>

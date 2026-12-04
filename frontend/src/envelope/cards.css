@@ -1,0 +1,128 @@
+/*
+ * การ์ดทุกใบ: ชี้เมาส์แล้วยกนูนขึ้นและขอบเรืองแสงเขียว การ์ดที่มีการล้มหรือเสี่ยงสูงเรืองแดงแทน
+ * ขอบเรืองเป็น box-shadow เส้นขอบเดิมที่บอกสถานะจึงยังอยู่ และขยายขึ้นจากขอบล่าง เมาส์ที่ขอบการ์ดจึงไม่ทำให้กระพริบ
+ * แผงใหญ่เลื่อนขึ้น 3px แทนการขยาย เพราะแผงที่ยาวมากขยายแล้วเนื้อหาจะเลื่อนหนีเมาส์
+ * ชี้การ์ดย่อยที่อยู่ในแผง: เด่นเฉพาะการ์ดย่อย
+ */
+@media screen and (hover: hover) {
+  :root :is(
+    .rx-glass,
+    .rx-bento li,
+    .sys-half,
+    .people-stat,
+    .alerts-stat-button,
+    .reports-risk-card,
+    .reports-person-card,
+    .angle-preset-card,
+    .gait-metric-card,
+    .gait-person-block,
+    .yc-report-card
+  ) {
+    --card-lift: 1.025;
+    --card-rise: 0px;
+  }
+
+  :root :is(
+    .rx-card,
+    .panel:not(.people-stat, .reports-toolbar, .gait-mode-bar, .people-error),
+    .camera-cell,
+    .dash-room,
+    .dash-camera,
+    .dc-card
+  ) {
+    --card-lift: 1;
+    --card-rise: -3px;
+  }
+
+  :root:root :is(.sys-half, .reports-person-card, .yc-report-card) {
+    --card-lift: 1.012;
+  }
+
+  :root :is(
+    .rx-glass,
+    .rx-bento li,
+    .sys-half,
+    .people-stat,
+    .alerts-stat-button,
+    .reports-risk-card,
+    .reports-person-card,
+    .angle-preset-card,
+    .gait-metric-card,
+    .gait-person-block,
+    .yc-report-card,
+    .rx-card,
+    .panel:not(.people-stat, .reports-toolbar, .gait-mode-bar, .people-error),
+    .camera-cell,
+    .dash-room,
+    .dash-camera,
+    .dc-card
+  ) {
+    --card-glow: var(--rx-glow);
+    transform-origin: 50% 100%;
+    transition: scale 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), translate 0.24s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.24s ease, border-color 0.16s ease,
+      background-color 0.16s ease;
+  }
+
+  :root :is(.dash-room.is-fall, .reports-risk-card.is-high, .reports-person-card.is-high, .reports-person-card.has-fall, .yc-report-card.is-fell) {
+    --card-glow: var(--rx-stamp);
+  }
+
+  :root :is(
+    .rx-glass,
+    .rx-bento li,
+    .sys-half,
+    .people-stat,
+    .alerts-stat-button,
+    .reports-risk-card,
+    .reports-person-card,
+    .angle-preset-card,
+    .gait-metric-card,
+    .gait-person-block,
+    .yc-report-card,
+    .rx-card,
+    .panel:not(.people-stat, .reports-toolbar, .gait-mode-bar, .people-error),
+    .camera-cell,
+    .dash-room,
+    .dash-camera,
+    .dc-card
+  ):hover {
+    scale: var(--card-lift);
+    translate: 0 var(--card-rise);
+    box-shadow:
+      0 0 0 1.5px var(--card-glow),
+      0 0 26px -2px color-mix(in srgb, var(--card-glow) 45%, transparent),
+      0 22px 40px -18px rgb(0 0 0 / 0.55);
+  }
+
+  :root :is(.panel, .camera-cell, .dc-card):has(:is(.reports-person-card, .reports-risk-card, .gait-metric-card, .gait-person-block, .angle-preset-card, .yc-report-card):hover):hover {
+    translate: none;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root :is(
+    .rx-glass,
+    .rx-bento li,
+    .sys-half,
+    .people-stat,
+    .alerts-stat-button,
+    .reports-risk-card,
+    .reports-person-card,
+    .angle-preset-card,
+    .gait-metric-card,
+    .gait-person-block,
+    .yc-report-card,
+    .rx-card,
+    .panel:not(.people-stat, .reports-toolbar, .gait-mode-bar, .people-error),
+    .camera-cell,
+    .dash-room,
+    .dash-camera,
+    .dc-card
+  ) {
+    --card-lift: 1;
+    --card-rise: 0px;
+    transition: none;
+  }
+}

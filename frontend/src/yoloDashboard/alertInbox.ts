@@ -1,6 +1,6 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react'
 import { useYoloLive } from '../yoloConsole/useYoloLive'
-import { alarm, chime, personName, unlockAudio } from '../yoloConsole/wellness'
+import { alarm, personName, unlockAudio } from '../yoloConsole/wellness'
 import type { LiveAlert } from '../yoloConsole/types'
 
 // การล้มที่ยังไม่มีใครรับทราบ — ใช้ร่วมกันทุกหน้า: แถบแดงบนสุดของทุกหน้า แถวในตารางคนในห้อง และเสียงเตือนดังซ้ำ
@@ -78,7 +78,7 @@ export function setMuted(muted: boolean) {
 
 /**
  * เรียกครั้งเดียวที่ราก /?yolo-dashboard: รับการแจ้งเตือนสดเข้ากล่อง และเล่นเสียง
- * การแจ้งเตือนใหม่ = เสียงสั้นสองโน้ต การล้ม = เสียงเตือนดังซ้ำทุก 5 วินาทีจนกว่าจะกดรับทราบครบ
+ * มีเสียงเฉพาะการล้ม ดังซ้ำทุก 5 วินาทีจนกว่าจะกดรับทราบครบ อาการอื่นเตือนบนจออย่างเดียว
  */
 export function useAlertFeed() {
   const alerts = useYoloLive((s) => s.panel?.alerts ?? NO_ALERTS)
@@ -89,16 +89,12 @@ export function useAlertFeed() {
     const merged = mergeFalls(inbox.falls, inbox.acked, alerts, Date.now())
     if (merged !== inbox.falls) update({ ...inbox, falls: merged })
     let fall = false
-    let other = false
     for (const a of alerts) {
       if (heard.current.has(a.id)) continue
       heard.current.add(a.id)
       if (a.category === 'fall') fall = true
-      else other = true
     }
-    if (inbox.muted) return
-    if (fall) alarm()
-    else if (other) chime()
+    if (fall && !inbox.muted) alarm()
   }, [alerts])
 
   const urgent = !muted && falls.length > 0

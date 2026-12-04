@@ -105,7 +105,7 @@ export default function SettingsPanel({
       />
 
       <label className="settings-row settings-checkbox">
-        <span>เปิดเสียงแจ้งเตือน</span>
+        <span>เปิดเสียงเตือนเมื่อมีคนหกล้ม</span>
         <input type="checkbox" checked={soundEnabled} onChange={(e) => onSoundEnabledChange(e.target.checked)} />
       </label>
 

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import './ConfirmDialog.css'
 
-// กล่องยืนยันแบบแผ่นฉลาก แทน window.confirm() ซึ่งเบราว์เซอร์วาดเองและแต่งธีมไม่ได้
+// กล่องยืนยันแทน window.confirm() ซึ่งเบราว์เซอร์วาดเองและแต่งธีมไม่ได้
 // ใช้ <dialog> + showModal() จึงได้ Esc ปิด กันกดด้านหลัง และคืนโฟกัสให้ปุ่มเดิมจากเบราว์เซอร์
 
 export interface ConfirmOptions {
@@ -9,7 +9,7 @@ export interface ConfirmOptions {
   message: ReactNode
   confirmLabel: string
   cancelLabel?: string
-  /** การกระทำที่ย้อนกลับไม่ได้ เช่น ลบข้อมูลใบหน้า: ปุ่มยืนยันเป็นสีแดงตรายาง */
+  /** การกระทำที่ย้อนกลับไม่ได้ เช่น ลบข้อมูลใบหน้า: ปุ่มยืนยันเป็นสีแดง */
   danger?: boolean
 }
 

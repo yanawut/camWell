@@ -4,9 +4,8 @@ export type Theme = 'light' | 'dark'
 
 // สำเนาของ hooks/useTheme.ts สำหรับหน้า YOLO — ใช้ key และ <html data-theme> ตัวเดียวกับทั้งแอป ธีมจึงตรงกันทุกหน้า
 // ธีมที่ใช้อยู่เก็บไว้ที่ <html data-theme> — index.html ตั้งค่าก่อนวาดหน้าแรกด้วยกติกาเดียวกับ resolveTheme()
-// ผู้ใช้ที่ยังไม่เคยกดสลับธีมจะได้ธีมตามระบบปฏิบัติการ และเปลี่ยนตามเมื่อระบบเปลี่ยน
+// ผู้ใช้ที่ยังไม่เคยกดสลับธีมจะได้ธีมมืด
 const THEME_STORAGE_KEY = 'camwell:theme'
-const systemDark = window.matchMedia('(prefers-color-scheme: dark)')
 const listeners = new Set<() => void>()
 
 function storedTheme(): Theme | null {
@@ -19,7 +18,7 @@ function storedTheme(): Theme | null {
 }
 
 function resolveTheme(): Theme {
-  return storedTheme() ?? (systemDark.matches ? 'dark' : 'light')
+  return storedTheme() ?? 'dark'
 }
 
 function currentTheme(): Theme {
@@ -33,7 +32,6 @@ function syncTheme() {
 
 function subscribe(notify: () => void) {
   if (listeners.size === 0) {
-    systemDark.addEventListener('change', syncTheme)
     // แท็บอื่นสลับธีม -> แท็บนี้เปลี่ยนตาม
     window.addEventListener('storage', syncTheme)
   }
@@ -41,7 +39,6 @@ function subscribe(notify: () => void) {
   return () => {
     listeners.delete(notify)
     if (listeners.size === 0) {
-      systemDark.removeEventListener('change', syncTheme)
       window.removeEventListener('storage', syncTheme)
     }
   }

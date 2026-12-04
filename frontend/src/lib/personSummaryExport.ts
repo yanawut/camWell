@@ -62,7 +62,7 @@ export function buildLineSummaryText(person: DailyReportPerson, date: string): s
     symptoms.length > 0
       ? symptoms.map((s) => {
           const dot = s.severity === 'high' ? '🔴' : s.severity === 'moderate' ? '🟡' : s.severity === 'low' ? '🟢' : '⚪'
-          return `${dot} ${s.label}: ${s.valueText}`
+          return `${dot} ${s.icon} ${s.label}: ${s.valueText}`
         })
       : [NO_SYMPTOMS_TEXT]
 
@@ -379,9 +379,12 @@ export async function renderPersonCardPngBlob(person: DailyReportPerson, date: s
     ctx.fillStyle = dotColor
     ctx.fill()
 
+    ctx.font = `15px ${FONT_FAMILY}`
+    ctx.fillText(item.icon, listX + 22, rowY + 12)
+
     ctx.fillStyle = '#0f172a'
     ctx.font = `600 15px ${FONT_FAMILY}`
-    ctx.fillText(item.label, listX + 24, rowY + 11)
+    ctx.fillText(item.label, listX + 46, rowY + 11)
 
     ctx.textAlign = 'right'
     ctx.fillStyle = textColor

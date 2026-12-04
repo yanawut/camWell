@@ -7,6 +7,7 @@ import { formatDuration, formatTime, splitPersonName } from './format'
 import { loadPostureBaseline } from '../services/postureBaselineStore'
 import { POSE_INTERVAL_MS } from '../lib/poseThrottle'
 import { formatMaxPeople, maxPeopleFor } from '../lib/multiPerson'
+import { clampSimPeople } from '../lib/officeSimulator'
 import { MAX_CAMERA_SLOTS, type CameraSlot } from '../types/cameraSource'
 import { ALERT_LABELS_TH } from '../types/alerts'
 import type { PostureFeatures } from '../types/posture'
@@ -29,6 +30,7 @@ function sourceText(slot: CameraSlot) {
   const { source } = slot
   if (source.kind === 'ip-mjpeg') return `ip-mjpeg · ${source.ipUrl ? 'ตั้ง URL แล้ว' : 'ยังไม่ได้ตั้ง URL'}`
   if (source.kind === 'go2rtc') return `go2rtc · ${source.go2rtcUrl ? 'ตั้งลิงก์แล้ว' : 'ยังไม่ได้ตั้งลิงก์'}`
+  if (source.kind === 'sim') return `sim · ${clampSimPeople(source.simPeople)} คน`
   return `local · ${source.deviceId ? source.deviceId.slice(0, 12) : 'ค่าเริ่มต้นของเบราว์เซอร์'}`
 }
 
@@ -198,6 +200,7 @@ export default function MonitorTab(props: Props) {
                         value={slot.source}
                         onChange={(source) => props.onCameraSlotSourceChange(slot.id, source)}
                         title={`แหล่งภาพ · ${slot.label}`}
+                        allowSim
                       />
                     )}
                   </div>

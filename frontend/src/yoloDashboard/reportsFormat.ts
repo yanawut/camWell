@@ -10,7 +10,7 @@ import type {
   SourceKind,
   WellCategory,
 } from '../yoloConsole/types'
-import { CATEGORIES, CATEGORY_TEXT, describeWorst, formatDateTime, formatSeconds, LEVEL_TEXT, personName } from '../yoloConsole/wellness'
+import { CATEGORIES, CATEGORY_TEXT, clockTime, describeWorst, formatDateTime, formatSeconds, LEVEL_TEXT, personName } from '../yoloConsole/wellness'
 
 export type CsvRow = (string | number | null)[]
 
@@ -194,3 +194,31 @@ export const stateTotals = (s: ReportSummary): [PersonState, number][] =>
 
 export const zoneTotals = (s: ReportSummary): [string, number][] =>
   Object.entries(s.person_seconds_by_zone).sort((a, b) => a[0].localeCompare(b[0], 'th'))
+
+/** สรุปรายคนสำหรับส่งเข้า LINE โครงเดียวกับข้อความของระบบ MediaPipe (lib/personSummaryExport.ts) */
+export function lineText(p: DailyPerson, date: string): string {
+  const day = new Date(`${date}T12:00:00`).toLocaleDateString('th-TH', { dateStyle: 'long' })
+  return [
+    '📋 สรุปอาการประจำวัน — Camwell',
+    `👤 ${p.label} (${p.cameras.join(', ')})`,
+    `📅 ${day}`,
+    `🩺 ความเสี่ยง Office Syndrome: ${LEVEL_TEXT[p.risk.level]} (${p.risk.score}/100)${p.risk.enough ? '' : ' ข้อมูลน้อยกว่า 10 นาที'}`,
+    ...(p.week ? [`📈 7 วัน: มีการเตือน ${p.week.days_alerted}/${p.week.days_seen} วัน`] : []),
+    `⏱ เข้า–ออก: ${clockTime(p.first_at)}–${clockTime(p.last_at)} | อยู่หน้ากล้อง: ${formatSeconds(p.present_seconds)}`,
+    '',
+    '🔎 อาการที่ตรวจพบวันนี้:',
+    ...(p.types.length
+      ? p.types.map((t) => `${t.category === 'fall' ? '🔴' : '🟡'} ${t.text}: ${t.count} ครั้ง`)
+      : ['🟢 ไม่พบอาการผิดปกติวันนี้']),
+    '',
+    '⚠️ แนวโน้มอาการที่อาจเกิดขึ้นได้:',
+    ...(p.symptoms.length ? p.symptoms.map((s) => `• ${s}`) : ['• ยังไม่พบแนวโน้มอาการจากพฤติกรรมวันนี้']),
+    '',
+    // ข้อแรกข้อเดียว ภาษาไทยใน URL ยาวตัวละ 9 อักขระ ใส่ครบทุกข้อแล้วลิงก์ยาวเกินที่เซิร์ฟเวอร์ทั่วไปรับ
+    ...(p.advice.length ? [`💡 แนวทางดูแล: ${p.advice[0]}`] : []),
+    '*คัดกรองเบื้องต้นจากพฤติกรรมหน้ากล้อง ไม่ใช่การวินิจฉัยโรค*',
+  ].join('\n')
+}
+
+/** หน้าแชร์ของ LINE ผู้ใช้เลือกแชตและกดส่งเองที่นั่น */
+export const lineShareUrl = (text: string) => `https://line.me/R/share?text=${encodeURIComponent(text)}`

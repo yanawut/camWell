@@ -1,5 +1,6 @@
 import { useId, useState, type ReactNode } from 'react'
 import { useCameraDevices } from '../hooks/useCameraDevices'
+import { clampSimPeople, DEFAULT_SIM_PEOPLE, MAX_SIM_PEOPLE } from '../lib/officeSimulator'
 import { normalizeStreamUrl, type CameraSource } from '../types/cameraSource'
 
 interface Props {
@@ -9,9 +10,11 @@ interface Props {
   title?: string
   /** ปุ่มเสริมทางขวาของหัวข้อ (เช่นปุ่ม "ลบกล้องนี้") — ส่งมาจาก parent ที่จัดการรายชื่อกล้องทั้งหมด */
   headerExtra?: ReactNode
+  /** ให้เลือก Simulator ได้ — เฉพาะหน้าที่แสดงภาพด้วย CameraStage */
+  allowSim?: boolean
 }
 
-export default function CameraSourceSelector({ value, onChange, title, headerExtra }: Props) {
+export default function CameraSourceSelector({ value, onChange, title, headerExtra, allowSim = false }: Props) {
   const { devices, loading, error, refresh } = useCameraDevices()
   const sourceName = useId()
   // ช่องกรอก URL กล้อง IP แยกสถานะไว้ต่างหาก เพื่อให้พิมพ์ได้ลื่นๆ ก่อนกด "เชื่อมต่อ" จริง
@@ -131,6 +134,39 @@ export default function CameraSourceSelector({ value, onChange, title, headerExt
           >
             เชื่อมต่อ
           </button>
+        </div>
+      )}
+
+      {allowSim && (
+        <div className="settings-row">
+          <label>
+            <input
+              type="radio"
+              name={sourceName}
+              checked={value.kind === 'sim'}
+              onChange={() => onChange({ kind: 'sim', simPeople: DEFAULT_SIM_PEOPLE })}
+            />
+            {' '}Simulator (ภาพจำลอง ไม่ต้องใช้กล้อง)
+          </label>
+        </div>
+      )}
+
+      {allowSim && value.kind === 'sim' && (
+        <div className="camera-source-ip">
+          <label className="camera-source-sim">
+            จำนวนคน
+            <select
+              value={clampSimPeople(value.simPeople)}
+              onChange={(e) => onChange({ kind: 'sim', simPeople: Number(e.target.value) })}
+            >
+              {Array.from({ length: MAX_SIM_PEOPLE }, (_, i) => (
+                <option key={i} value={i + 1}>{i + 1}</option>
+              ))}
+            </select>
+          </label>
+          <p className="panel-note">
+            คนจำลองนั่งผิดท่าและเดินเข้าออกเอง ใช้ลองเกณฑ์ท่านั่ง การล้ม และเวลาพัก การแจ้งเตือนจากภาพจำลองไม่ถูกบันทึกลงประวัติ
+          </p>
         </div>
       )}
     </div>

@@ -32,7 +32,7 @@
   min-height: 38px;
   padding: 0 14px;
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 999px;
   background: var(--panel-bg);
   color: inherit;
   font: inherit;
@@ -61,7 +61,7 @@
   min-height: 38px;
   padding: 0 12px;
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 12px;
   background: var(--panel-bg);
   color: inherit;
   font: inherit;
@@ -78,9 +78,9 @@
 }
 
 .reports-today-btn.is-active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--rx-paper);
+  background: var(--rx-accent);
+  border-color: var(--rx-accent);
+  color: var(--rx-on-accent);
   opacity: 1;
   cursor: default;
 }
@@ -134,7 +134,7 @@
 .reports-dot {
   width: 10px;
   height: 10px;
-  border-radius: 0;
+  border-radius: 50%;
   display: inline-block;
 }
 
@@ -188,7 +188,7 @@
   display: flex;
   align-items: flex-end;
   background: color-mix(in srgb, color-mix(in srgb, var(--rx-ink) 7%, var(--rx-paper)) 14%, transparent);
-  border-radius: 0;
+  border-radius: 999px;
   overflow: hidden;
 }
 
@@ -197,6 +197,8 @@
   display: flex;
   flex-direction: column-reverse;
   min-height: 0;
+  overflow: hidden;
+  border-radius: 6px 6px 0 0;
   transition: height 180ms ease;
 }
 
@@ -229,7 +231,7 @@
 
 .reports-type-bar {
   height: 8px;
-  border-radius: 0;
+  border-radius: 999px;
   background: color-mix(in srgb, color-mix(in srgb, var(--rx-ink) 7%, var(--rx-paper)) 20%, transparent);
   overflow: hidden;
 }
@@ -237,8 +239,8 @@
 .reports-type-bar > span {
   display: block;
   height: 100%;
-  background: var(--accent);
-  border-radius: 0;
+  background: var(--rx-accent);
+  border-radius: 999px;
 }
 
 .reports-table th,
@@ -281,7 +283,7 @@
   align-items: center;
   gap: 4px;
   padding: 4px 10px;
-  border-radius: 0;
+  border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
@@ -293,8 +295,8 @@
 }
 
 .reports-risk-badge.is-moderate {
-  background: color-mix(in srgb, var(--rx-stamp) 14%, transparent);
-  color: var(--rx-stamp);
+  background: color-mix(in srgb, var(--rx-warn) 14%, transparent);
+  color: var(--rx-warn);
 }
 
 .reports-risk-badge.is-low {
@@ -316,7 +318,7 @@
 .reports-risk-card {
   padding: 14px 16px;
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 20px;
   background: var(--bg);
   color: var(--text);
   display: flex;
@@ -352,7 +354,7 @@
 
 .reports-risk-breakdown > span {
   padding: 2px 8px;
-  border-radius: 0;
+  border-radius: 999px;
   background: color-mix(in srgb, color-mix(in srgb, var(--rx-ink) 7%, var(--rx-paper)) 14%, transparent);
 }
 
@@ -367,7 +369,7 @@
   display: inline-block;
   margin-left: 6px;
   padding: 2px 6px;
-  border-radius: 0;
+  border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
   background: color-mix(in srgb, color-mix(in srgb, var(--rx-ink) 7%, var(--rx-paper)) 14%, transparent);
@@ -382,7 +384,7 @@
 
 .reports-risk-filter-btn {
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 999px;
   padding: 5px 12px;
   font: inherit;
   font-size: 12px;
@@ -420,7 +422,7 @@
   min-height: 38px;
   padding: 0 12px;
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 12px;
   background: var(--bg);
   color: var(--text);
   font: inherit;
@@ -439,20 +441,20 @@
 }
 
 .reports-view-toggle .reports-pill-btn.is-active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--rx-paper);
+  background: var(--rx-accent);
+  border-color: var(--rx-accent);
+  color: var(--rx-on-accent);
 }
 
 .reports-person-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   gap: 14px;
 }
 
 .reports-person-card {
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 20px;
   padding: 16px;
   background: var(--panel-bg);
   color: var(--text);
@@ -507,7 +509,7 @@
 
 .reports-body-map {
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 14px;
   background: var(--bg);
   padding: 8px;
   display: flex;
@@ -565,17 +567,25 @@
 .reports-symptom-dot {
   width: 8px;
   height: 8px;
-  border-radius: 0;
+  border-radius: 50%;
   flex-shrink: 0;
   background: color-mix(in srgb, var(--rx-ink) 7%, var(--rx-paper));
 }
 
+.reports-symptom-icon {
+  width: 18px;
+  font-size: 15px;
+  line-height: 1;
+  text-align: center;
+  flex-shrink: 0;
+}
+
 .reports-symptom-dot.is-low {
-  background: var(--rx-ink);
+  background: var(--rx-accent);
 }
 
 .reports-symptom-dot.is-moderate {
-  background: var(--rx-stamp);
+  background: var(--rx-warn);
 }
 
 .reports-symptom-dot.is-high {
@@ -593,7 +603,7 @@
 }
 
 .reports-symptom-val.is-moderate {
-  color: var(--rx-stamp);
+  color: var(--rx-warn);
 }
 
 .reports-symptom-val.is-high {
@@ -603,7 +613,7 @@
 .reports-conditions-box {
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 14px;
   padding: 10px 12px;
   display: flex;
   flex-direction: column;
@@ -647,7 +657,7 @@
 .reports-person-notes {
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 14px;
   padding: 10px 12px;
   display: flex;
   flex-direction: column;
@@ -671,7 +681,7 @@
   justify-content: center;
   padding: 6px 10px;
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 999px;
   background: var(--panel-bg);
   color: var(--text);
   font: inherit;
@@ -689,15 +699,15 @@
 }
 
 .reports-card-btn.is-line {
-  background: var(--rx-ink);
-  border-color: var(--rx-ink);
-  color: var(--rx-paper);
+  background: var(--rx-accent);
+  border-color: var(--rx-accent);
+  color: var(--rx-on-accent);
 }
 
 .reports-card-btn.is-line:hover {
-  background: var(--rx-ink);
-  border-color: var(--rx-ink);
-  color: var(--rx-paper);
+  background: var(--rx-accent);
+  border-color: var(--rx-accent);
+  color: var(--rx-on-accent);
 }
 
 .reports-card-feedback {
@@ -722,22 +732,22 @@
 }
 
 /* =====================================================================
- * ซองยา: หน้ารายงาน
- * ระดับความเสี่ยง: สูง = พื้นแดงทึบ, ปานกลาง = กรอบแดง, ต่ำ = กรอบหมึก, เรื้อรัง = กรอบหมึกเส้นประ
- * ประเภทการแจ้งเตือนในกราฟ: แยกด้วยลายพิมพ์ ไม่ใช่สี — ท่านั่ง = หมึกทึบ, ความล้า = เส้นทแยง,
- * ระยะจอ = ลายจุด, การล้ม = แดงทึบ
+ * หน้ารายงาน
+ * ระดับความเสี่ยง: สูง = พื้นแดงทึบ, ปานกลาง = กรอบอำพัน, ต่ำ = กรอบบาง, เรื้อรัง = เส้นประ
+ * ประเภทการแจ้งเตือนในกราฟ: ท่านั่ง = มะนาว, ความล้า = ลายทแยงอำพัน,
+ * ระยะจอ = มะนาวหม่น, การล้ม = แดงทึบ
  * ===================================================================== */
 .reports-panel-head h2,
 .reports-types-panel h2,
 .reports-page .panel > h2 {
-  font: 700 20px / 1.3 var(--rx-display);
+  font: 600 20px / 1.3 var(--rx-display);
 }
 
 .reports-pill-btn,
 .reports-card-btn {
   min-height: 40px;
-  border: 2px solid var(--rx-ink);
-  border-radius: 0;
+  border: 1px solid var(--rx-line-strong);
+  border-radius: 999px;
   background: transparent;
   color: var(--rx-ink);
   font: 600 14px / 1.2 var(--rx-display);
@@ -745,21 +755,22 @@
 
 .reports-pill-btn:hover:not(:disabled),
 .reports-card-btn:hover {
-  border-color: var(--rx-ink);
-  background: var(--rx-ink);
-  color: var(--rx-paper);
+  border-color: var(--rx-line-strong);
+  background: var(--rx-raised);
+  color: var(--rx-ink);
 }
 
 .reports-today-btn.is-active,
 .reports-view-toggle .reports-pill-btn.is-active,
 .reports-card-btn.is-line {
-  border-color: var(--rx-ink);
-  background: var(--rx-ink);
-  color: var(--rx-paper);
+  border-color: var(--rx-accent);
+  background: var(--rx-accent);
+  color: var(--rx-on-accent);
 }
 
 .reports-date-nav input[type='date'] {
-  border: 2px solid var(--rx-ink);
+  border: 1px solid var(--rx-line-strong);
+  border-radius: 12px;
   background: transparent;
 }
 
@@ -781,22 +792,23 @@
 .reports-dot {
   width: 14px;
   height: 14px;
-  border: 1.5px solid var(--rx-ink);
+  border: 1px solid var(--rx-line);
+  border-radius: 50%;
 }
 
 .reports-dot.is-posture,
 .reports-hour-seg.is-posture {
-  background: var(--rx-ink);
+  background: var(--rx-accent);
 }
 
 .reports-dot.is-fatigue,
 .reports-hour-seg.is-fatigue {
-  background: repeating-linear-gradient(135deg, var(--rx-ink) 0 1.5px, transparent 1.5px 5px);
+  background: repeating-linear-gradient(135deg, var(--rx-warn) 0 2px, transparent 2px 5px);
 }
 
 .reports-dot.is-distance,
 .reports-hour-seg.is-distance {
-  background: radial-gradient(circle, var(--rx-ink) 1.1px, transparent 1.4px) 0 0 / 5px 5px;
+  background: var(--rx-dim);
 }
 
 .reports-dot.is-fall,
@@ -805,9 +817,9 @@
   background: var(--rx-stamp);
 }
 
-/* ส่วนของแท่ง: เส้นหมึกบางคั่นแต่ละประเภทให้ลายแยกกันชัด */
+/* ส่วนของแท่ง: เส้นบางคั่นแต่ละประเภทให้ลายแยกกันชัด */
 .reports-hour-seg {
-  box-shadow: inset 0 0 0 1px var(--rx-ink);
+  box-shadow: inset 0 0 0 1px var(--rx-surface);
 }
 
 .reports-hour-seg.is-fall {
@@ -815,26 +827,28 @@
 }
 
 .reports-hour-bar-track {
-  border-bottom: 2px solid var(--rx-ink);
+  border-bottom: 1px solid var(--rx-line-strong);
+  border-radius: 0;
   background: transparent;
 }
 
 .reports-type-bar {
-  height: 10px;
-  border: 1.5px solid var(--rx-ink);
-  background: transparent;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--rx-raised);
 }
 
 .reports-type-bar > span {
-  background: var(--rx-ink);
+  background: var(--rx-accent);
 }
 
 /* ---------- ป้ายระดับความเสี่ยง ---------- */
 .reports-risk-badge {
-  border: 1.5px solid var(--rx-ink);
+  border: 1px solid var(--rx-line);
+  border-radius: 999px;
   background: transparent;
   color: var(--rx-ink);
-  font: 700 13px / 1.2 var(--rx-display);
+  font: 600 13px / 1.2 var(--rx-display);
 }
 
 .reports-risk-badge.is-high {
@@ -844,27 +858,29 @@
 }
 
 .reports-risk-badge.is-moderate {
-  border-color: var(--rx-stamp);
+  border-color: var(--rx-warn);
   background: transparent;
-  color: var(--rx-stamp);
+  color: var(--rx-warn);
 }
 
 .reports-risk-badge.is-low {
-  border-color: var(--rx-ink);
+  border-color: var(--rx-line-strong);
   background: transparent;
   color: var(--rx-ink);
 }
 
 .reports-risk-badge.is-chronic,
 .reports-chronic-tag {
-  border: 1.5px dashed var(--rx-ink);
+  border: 1px dashed var(--rx-line);
+  border-radius: 999px;
   background: transparent;
   color: var(--rx-ink);
 }
 
 .reports-risk-filter-btn {
   min-height: 40px;
-  border: 1.5px solid var(--rx-ink);
+  border: 1px solid var(--rx-line-strong);
+  border-radius: 999px;
   font-family: var(--rx-display);
 }
 
@@ -872,33 +888,39 @@
   transform: none;
 }
 
-/* ตัวกรองที่เลือกอยู่: ขีดเส้นใต้หนา (ไม่ใช้เงา) */
+.reports-risk-filter-btn.is-high {
+  border-color: var(--rx-stamp);
+  background: transparent;
+  color: var(--rx-stamp);
+}
+
+/* ตัวกรองที่เลือกอยู่: พื้นมะนาวเหมือนปุ่มเลือกทุกที่ */
 .reports-risk-filter-btn.is-active {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-  outline: 2px solid var(--rx-ink);
-  outline-offset: 2px;
+  border-color: var(--rx-accent);
+  background: var(--rx-accent);
+  color: var(--rx-on-accent);
 }
 
 /* ---------- การ์ดความเสี่ยง และการ์ดรายคน: กรอบเต็ม ไม่มีแถบสีด้านเดียว ---------- */
 .reports-risk-card,
 .reports-person-card {
-  border: 1.5px solid var(--rx-ink);
-  border-radius: 0;
-  background: transparent;
+  border: 1px solid var(--rx-line);
+  border-radius: 20px;
+  background: var(--rx-surface);
   box-shadow: none;
 }
 
 .reports-risk-card.is-moderate,
 .reports-person-card.is-moderate {
-  border: 2px solid var(--rx-stamp);
+  border: 1px solid var(--rx-warn);
+  border-radius: 20px;
   background: transparent;
 }
 
 .reports-risk-card.is-high,
 .reports-person-card.is-high {
-  border: 3px solid var(--rx-stamp);
+  border: 2px solid var(--rx-stamp);
+  border-radius: 20px;
   background: transparent;
 }
 
@@ -907,28 +929,30 @@
 }
 
 .reports-person-title {
-  font: 700 19px / 1.3 var(--rx-display);
+  font: 600 19px / 1.3 var(--rx-display);
 }
 
 .reports-body-map,
 .reports-conditions-box,
 .reports-person-notes {
   border: 1px solid var(--rx-rule-soft);
+  border-radius: 14px;
   background: transparent;
 }
 
-/* จุดอาการ: ต่ำ = หมึก, ปานกลาง = วงแดงกลวง, สูง = แดงทึบ */
+/* จุดอาการ: ต่ำ = มะนาว, ปานกลาง = วงอำพันกลวง, สูง = แดงทึบ */
 .reports-symptom-dot {
-  border: 1.5px solid var(--rx-ink);
+  border: 1px solid var(--rx-line);
+  border-radius: 50%;
   background: transparent;
 }
 
 .reports-symptom-dot.is-low {
-  background: var(--rx-ink);
+  background: var(--rx-accent);
 }
 
 .reports-symptom-dot.is-moderate {
-  border-color: var(--rx-stamp);
+  border-color: var(--rx-warn);
   background: transparent;
 }
 
@@ -947,7 +971,7 @@
 
 .reports-symptom-val.is-moderate,
 .reports-symptom-val.is-high {
-  color: var(--rx-stamp);
+  color: var(--rx-warn);
   font-weight: 700;
 }
 
@@ -964,7 +988,8 @@
 
 /* การ์ดคนที่มีเหตุการณ์ล้ม: กรอบแดงหนา (ไม่ใช้พื้นสี) */
 .reports-person-card.has-fall {
-  border: 3px solid var(--rx-stamp);
+  border: 2px solid var(--rx-stamp);
+  border-radius: 20px;
   background: transparent;
 }
 

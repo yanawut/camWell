@@ -44,7 +44,7 @@ import {
 import { Glyph, Phrases } from './marks'
 import { errorText } from './errorText'
 
-// สีบนภาพจากกล้อง: ข้อยกเว้นภาพสดของ DESIGN.md ต้องอ่านออกบนภาพใดก็ได้ จึงไม่ใช้หมึกของหน้า
+// สีบนภาพจากกล้อง: ข้อยกเว้นภาพสดของ DESIGN.md ต้องอ่านออกบนภาพใดก็ได้ จึงไม่ใช้สีของหน้า
 const ON_PICTURE = {
   frame: 'rgb(40 210 200)',
   invalid: 'rgb(255 80 80)',

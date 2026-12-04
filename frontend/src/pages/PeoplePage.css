@@ -50,7 +50,7 @@
   min-width: 0;
   padding: 6px 10px;
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 12px;
   font: inherit;
   font-size: 14px;
 }
@@ -104,7 +104,7 @@
 .people-tag {
   margin-left: 6px;
   padding: 1px 6px;
-  border-radius: 0;
+  border-radius: 999px;
   background: color-mix(in srgb, var(--accent) 12%, transparent);
   color: var(--accent);
   font-size: 11px;
@@ -127,7 +127,7 @@
 
 .people-page .people-toolbar input {
   min-height: 48px;
-  border-radius: 0;
+  border-radius: 12px;
   padding: 8px 14px;
   background: var(--rx-paper);
 }
@@ -139,7 +139,7 @@
 }
 
 .people-page .people-table-wrap th {
-  background: var(--rx-paper);
+  background: transparent;
   color: var(--text-muted);
   font-size: 12px;
   font-weight: 700;
@@ -152,20 +152,22 @@
 }
 
 .people-page .people-table-wrap thead th {
-  border-bottom: 2px solid var(--rx-ink);
+  border-bottom: 1px solid var(--rx-line);
 }
 
 .people-page .people-table-wrap tbody tr:hover {
-  background: var(--rx-paper);
+  background: var(--rx-raised);
 }
 
 .people-table-wrap td {
   white-space: normal;
 }
 
-/* แถวที่กำลังเปลี่ยนชื่อ: พื้นหมึกจาง ช่องชื่อเป็นช่องกรอกเส้นหมึก */
-.people-page .people-table-wrap tr.is-editing,
+/* แถวที่กำลังเปลี่ยนชื่อ: พื้นจาง ช่องชื่อเป็นช่องกรอก */
 .people-page .people-table-wrap tr.is-editing:hover {
+  background: color-mix(in srgb, var(--rx-ink) 6%, transparent);
+}
+.people-page .people-table-wrap tr.is-editing {
   background: color-mix(in srgb, var(--rx-ink) 6%, transparent);
 }
 

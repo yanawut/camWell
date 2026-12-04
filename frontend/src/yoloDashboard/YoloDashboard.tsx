@@ -4,6 +4,7 @@ import './yd-envelope.css'
 import './yd-nav.css'
 import './yd-dash.css'
 import './yd-pages.css'
+import './yd-cards.css'
 import { ackAlert, fallMessage, useAlertFeed, useAlertInbox } from './alertInbox'
 import AlertsPage from './AlertsPage'
 import CameraPage from './CameraPage'
@@ -18,7 +19,7 @@ import { Toaster } from './ui'
 import YoloNav from './YoloNav'
 
 // /?yolo-dashboard — หน้าของเจ้าหน้าที่สำหรับระบบ YOLOv8 วิเคราะห์ภาพที่ yolo-backend
-// โครงเดียวกับ /?dashboard (แถบเมนู + แผ่นฉลาก) แต่ทุกหน้าอ่านข้อมูลจาก yolo-backend เหมือน /?yolo-console
+// โครงเดียวกับ /?dashboard (แถบเมนู + แผ่นเนื้อหา) แต่ทุกหน้าอ่านข้อมูลจาก yolo-backend เหมือน /?yolo-console
 
 const PAGES: Record<YoloPage, ComponentType> = {
   overview: OverviewPage,
@@ -67,7 +68,6 @@ export default function YoloDashboard() {
     <div className="yd">
       <YoloNav active={page} />
       <main className="yd-dash">
-        <div className="yd-dash-perf" aria-hidden="true" />
         <div className="yd-dash-sheet">
           <FallBanners />
           <Page />

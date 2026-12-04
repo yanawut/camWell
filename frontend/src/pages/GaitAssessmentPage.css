@@ -30,7 +30,7 @@
 
 .gait-tab-btn {
   padding: 9px 14px;
-  border-radius: 0;
+  border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--panel-bg);
   color: inherit;
@@ -47,9 +47,9 @@
 }
 
 .gait-tab-btn.is-active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--rx-paper);
+  background: var(--rx-accent);
+  border-color: var(--rx-accent);
+  color: var(--rx-on-accent);
 }
 
 .gait-mode-hint {
@@ -106,7 +106,7 @@
 
 .gait-small-btn {
   padding: 6px 12px;
-  border-radius: 0;
+  border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--panel-bg);
   color: inherit;
@@ -117,15 +117,15 @@
 }
 
 .gait-small-btn.is-active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--rx-paper);
+  background: var(--rx-accent);
+  border-color: var(--rx-accent);
+  color: var(--rx-on-accent);
 }
 
 .gait-select {
   padding: 7px 10px;
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 12px;
   background: var(--panel-bg);
   color: inherit;
   font: inherit;
@@ -137,7 +137,7 @@
   display: inline-flex;
   align-items: center;
   padding: 6px 12px;
-  border-radius: 0;
+  border-radius: 12px;
   border: 1px dashed var(--accent);
   color: var(--accent);
   font-size: 12px;
@@ -156,7 +156,7 @@
 
 .gait-banner {
   padding: 10px 12px;
-  border-radius: 0;
+  border-radius: 14px;
   background: color-mix(in srgb, color-mix(in srgb, var(--rx-ink) 7%, var(--rx-paper)) 8%, transparent);
   color: var(--accent);
   font-size: 13px;
@@ -172,8 +172,8 @@
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
-  background: var(--rx-ink);
-  border-radius: 0;
+  background: var(--rx-raised);
+  border-radius: 20px;
   overflow: hidden;
 }
 
@@ -199,20 +199,20 @@
   left: 10px;
   bottom: 10px;
   padding: 4px 10px;
-  border-radius: 0;
+  border-radius: 999px;
   font-size: 12px;
   font-weight: 600;
   backdrop-filter: blur(6px);
 }
 
 .gait-visibility-pill.is-ok {
-  background: color-mix(in srgb, var(--rx-ink) 86%, transparent);
-  color: var(--rx-paper);
+  background: var(--rx-overlay);
+  color: var(--rx-on-overlay);
 }
 
 .gait-visibility-pill.is-warn {
-  background: color-mix(in srgb, var(--rx-ink) 78%, transparent);
-  color: var(--rx-stamp);
+  background: var(--rx-overlay);
+  color: var(--rx-on-overlay);
 }
 
 .gait-result-stack {
@@ -248,7 +248,7 @@
 
 .gait-metric-card {
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 14px;
   padding: 10px 12px;
   background: var(--bg);
   color: var(--text);
@@ -281,7 +281,7 @@
 
 .gait-finding-ok {
   padding: 12px 14px;
-  border-radius: 0;
+  border-radius: 14px;
   color: var(--good);
   font-size: 13px;
   font-weight: 600;
@@ -298,7 +298,7 @@
 
 .gait-finding-item {
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 14px;
   padding: 10px 12px;
   background: var(--panel-bg);
   color: var(--text);
@@ -325,7 +325,7 @@
   font-size: 11px;
   font-weight: 700;
   padding: 2px 8px;
-  border-radius: 0;
+  border-radius: 999px;
   background: color-mix(in srgb, color-mix(in srgb, var(--rx-ink) 7%, var(--rx-paper)) 18%, transparent);
   color: var(--text);
   white-space: nowrap;
@@ -333,7 +333,7 @@
 
 .gait-phase-box {
   padding: 12px 14px;
-  border-radius: 0;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -359,7 +359,7 @@
 
 .gait-person-block {
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 14px;
   padding: 12px 14px;
   background: var(--panel-bg);
   color: var(--text);
@@ -380,7 +380,7 @@
   align-items: center;
   gap: 4px;
   padding: 3px 10px;
-  border-radius: 0;
+  border-radius: 999px;
   border: 1.5px solid;
   font-size: 13px;
   font-weight: 700;
@@ -392,11 +392,12 @@
   color: var(--text-muted);
 }
 
-/* ---------- ซองยา: หน้าท่ายืนและท่าเดิน ---------- */
+/* ---------- หน้าท่ายืนและท่าเดิน ---------- */
 .gait-tab-btn,
 .gait-small-btn {
   min-height: 40px;
-  border: 2px solid var(--rx-ink);
+  border: 1px solid var(--rx-line-strong);
+  border-radius: 999px;
   background: transparent;
   color: var(--rx-ink);
   font-family: var(--rx-display);
@@ -408,41 +409,42 @@
 
 .gait-tab-btn:hover,
 .gait-small-btn:hover {
-  border-color: var(--rx-ink);
+  border-color: var(--rx-line-strong);
   background: color-mix(in srgb, var(--rx-ink) 8%, transparent);
   color: var(--rx-ink);
 }
 
 .gait-tab-btn.is-active,
 .gait-small-btn.is-active {
-  border-color: var(--rx-ink);
-  background: var(--rx-ink);
-  color: var(--rx-paper);
+  border-color: var(--rx-accent);
+  background: var(--rx-accent);
+  color: var(--rx-on-accent);
 }
 
 .gait-mode-hint,
 .gait-metric-card span,
 .gait-person-sub {
-  color: var(--rx-ink);
+  color: var(--rx-muted);
 }
 
 .gait-panel-head h2 {
-  font: 700 20px / 1.3 var(--rx-display);
+  font: 600 20px / 1.3 var(--rx-display);
 }
 
 .gait-custom-source .camera-source-selector {
   background: color-mix(in srgb, var(--rx-ink) 6%, transparent);
 }
 
-/* ช่องตัวเลขผลวัด: ช่องพิมพ์ในกรอบหมึกบาง ตัวเลขด้วย Anuphan */
+/* ช่องตัวเลขผลวัด: ช่องย่อยขอบมน */
 .gait-metric-card,
 .gait-person-block {
-  border: 1.5px solid var(--rx-ink);
-  background: transparent;
+  border: 1px solid var(--rx-line);
+  border-radius: 14px;
+  background: var(--rx-raised);
 }
 
 .gait-metric-card strong {
-  font: 700 22px / 1.2 var(--rx-display);
+  font: 600 22px / 1.2 var(--rx-display);
   font-variant-numeric: tabular-nums;
 }
 
@@ -451,25 +453,26 @@
   font-family: var(--rx-display);
 }
 
-/* ป้ายบนวิดีโอ: แผ่นหมึก (ไม่ใช้กระจกเบลอ) */
+/* ป้ายบนวิดีโอ: แคปซูลทึบ */
 .gait-visibility-pill {
   backdrop-filter: none;
   font-family: var(--rx-display);
 }
 
 .gait-visibility-pill.is-ok {
-  background: var(--rx-ink);
-  color: var(--rx-paper);
+  background: var(--rx-overlay);
+  color: var(--rx-on-overlay);
 }
 
 .gait-visibility-pill.is-warn {
-  background: var(--rx-stamp);
+  background: var(--rx-warn);
   color: var(--rx-paper);
 }
 
-/* พื้นวิดีโอว่าง: หมึกจาง (วิดีโอจริงทับเต็มกรอบเมื่อมีภาพ) */
+/* พื้นวิดีโอว่าง: พื้นยก (วิดีโอจริงทับเต็มกรอบเมื่อมีภาพ) */
 .gait-video-frame {
-  border: 2px solid var(--rx-ink);
+  border: 1px solid var(--rx-line);
+  border-radius: 20px;
   background: color-mix(in srgb, var(--rx-ink) 4%, var(--rx-paper));
 }
 
@@ -486,10 +489,11 @@
   background: transparent;
 }
 
-/* แถบข้อความ: ข้อมูล = กรอบหมึก, ผิดพลาด = แผ่นแดงทึบ (แบบเดียวกับหน้าตั้งค่ากล้อง) */
+/* แถบข้อความ: ข้อมูล = กรอบบาง, ผิดพลาด = แผ่นแดงทึบ (แบบเดียวกับหน้าตั้งค่ากล้อง) */
 .gait-banner {
-  border: 1.5px solid var(--rx-ink);
-  background: transparent;
+  border: 1px solid var(--rx-line);
+  border-radius: 14px;
+  background: var(--rx-raised);
   color: var(--rx-ink);
   font-family: var(--rx-display);
   font-weight: 600;
@@ -502,14 +506,15 @@
 }
 
 /* ผลตรวจ: กรอบเต็ม + ระดับตามไวยากรณ์ป้าย (ไม่มีแถบสีด้านเดียว ไม่มีพื้นสี)
-   สูง = กรอบแดงหนา, ปานกลาง = กรอบแดง, เล็กน้อย = กรอบหมึกเส้นประ, ปกติ = กรอบหมึก */
+   สูง = กรอบแดงหนา, ปานกลาง = กรอบอำพัน, เล็กน้อย = เส้นประ, ปกติ = กรอบบาง */
 .gait-finding-item,
 .gait-finding-item.is-mild,
 .gait-finding-item.is-moderate,
 .gait-finding-item.is-high,
 .gait-finding-item.is-ok {
-  border: 1.5px solid var(--rx-ink);
-  background: transparent;
+  border: 1px solid var(--rx-line);
+  border-radius: 14px;
+  background: var(--rx-raised);
 }
 
 .gait-finding-item.is-mild {
@@ -517,11 +522,13 @@
 }
 
 .gait-finding-item.is-moderate {
-  border: 2px solid var(--rx-stamp);
+  border: 1px solid var(--rx-warn);
+  border-radius: 14px;
 }
 
 .gait-finding-item.is-high {
-  border: 3px solid var(--rx-stamp);
+  border: 2px solid var(--rx-stamp);
+  border-radius: 14px;
 }
 
 .gait-finding-item p {
@@ -529,8 +536,9 @@
 }
 
 .gait-finding-ok {
-  border: 1.5px solid var(--rx-ink);
-  background: transparent;
+  border: 1px solid var(--rx-line);
+  border-radius: 14px;
+  background: var(--rx-raised);
   color: var(--rx-pen);
   font-family: var(--rx-display);
 }

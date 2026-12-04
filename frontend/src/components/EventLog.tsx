@@ -30,7 +30,7 @@ export default function EventLog({ events }: Props) {
     <div className="panel event-log">
       <h2>ประวัติการแจ้งเตือนวันนี้ ({events.length})</h2>
       <p className="panel-note">
-        แสดงเฉพาะที่เกิดในหน้านี้ตั้งแต่เปิดหน้าเว็บ — ทุกรายการถูกส่งไปเก็บที่ camwell-backend ด้วย (ตาราง
+        แสดงเฉพาะที่เกิดในหน้านี้ตั้งแต่เปิดหน้าเว็บ — ทุกรายการยกเว้นภาพจำลองถูกส่งไปเก็บที่ camwell-backend ด้วย (ตาราง
         alert_events ผูกกับพนักงานที่ระบุตัวตนได้ ดึงย้อนหลังได้ที่ GET /api/alerts)
       </p>
       {sorted.length === 0 ? (

@@ -32,6 +32,9 @@
   ช่อง "ลงทะเบียนใบหน้าที่ไม่รู้จักอัตโนมัติ" เปิดอยู่เป็นค่าเริ่มต้น
   เมื่อเจอใบหน้าที่ไม่ตรงกับใคร camwell-backend ลงทะเบียนใบหน้านั้นเป็น "คนที่ N" ทันทีโดยยังไม่มีความยินยอม แล้วค่อยเปลี่ยนชื่อภายหลัง
   อ่าน [ข้อมูลใบหน้า PDPA และ license ของโมเดล](privacy-and-licenses.md) ก่อนใช้
+- **Simulator** เลือกเป็นแหล่งภาพได้ที่ `/?camera` และ Dev Console ไม่ต้องใช้กล้อง มีคนจำลอง 1-6 คนนั่งผิดท่าและเดินเข้าออกเอง
+  และมีปุ่มจำลองการล้ม ใช้ลองเกณฑ์ท่านั่ง การล้ม และเวลาพัก ไม่มีใบหน้า จึงลองความล้า ระยะจอ และการระบุตัวตนไม่ได้
+  การแจ้งเตือนจากภาพจำลองขึ้นบนจอแต่ไม่บันทึกลงฐานข้อมูล
 - **หลายกล้องและหลายคน** ต่อกล้องพร้อมกันได้สูงสุด 2 ตัว ได้แก่ กล้องในเครื่อง กล้อง USB หรือกล้อง IP แบบ MJPEG
   โหมดมีสามแบบ คือ Workstation 1 คน, Multi-person สูงสุด 4 คนต่อกล้อง และไม่จำกัด
   โหมดไม่จำกัดรับได้สูงสุด 20 คนตามเพดานของ MediaPipe และยิ่งคนเยอะยิ่งช้า
@@ -52,7 +55,7 @@
 เข้าจากปุ่ม "Console" บนแถบเมนูของระบบ MediaPipe ปุ่ม "← Back to Dashboard" พากลับไป `?dashboard`
 
 - **Sidebar** มีปุ่มสลับ Engine ระหว่าง MediaPipe กับ YOLO เมนู 4 หน้า และสถานะของ Pose Landmarker, face-api, camwell-backend และ error ของกล้องแต่ละตัว
-- **Header** มีตัวเลือกโหมด (Workstation, Multi, ไม่จำกัด) รุ่นโมเดล Pose (lite, full, heavy) โครงร่าง (basic, full) ช่อง "เสียงแจ้งเตือน" ช่อง "ฟีเจอร์ใบหน้า" ช่อง "Dataset Recorder" และสถานะ backend ที่ตรวจ `/health` ทุก 10 วินาที
+- **Header** มีตัวเลือกโหมด (Workstation, Multi, ไม่จำกัด) รุ่นโมเดล Pose (lite, full, heavy) โครงร่าง (basic, full) ช่อง "เสียงเตือนหกล้ม" ช่อง "ฟีเจอร์ใบหน้า" ช่อง "Dataset Recorder" และสถานะ backend ที่ตรวจ `/health` ทุก 10 วินาที
 
 เมนูมี 4 หน้า
 
@@ -115,12 +118,12 @@ Dataset Recorder เก็บตัวเลข landmark และ feature โ�
 frontend/src/
   main.tsx                        เลือกหน้าตาม URL: / (LandingPage), ?systems, ?yolo-dashboard, ?alerts, ?people ที่เหลือส่งให้ App
   App.tsx                         state กลางของระบบ MediaPipe: ?dashboard, ?camera, ?console และส่งต่อไป ?report, ?gait, ?yolo-console
-  envelope/                       ธีมซองยา: token สีและฟอนต์ (envelope.css), เครื่องหมายลายเส้น (marks.tsx), ป้ายของเครื่องหมาย
+  envelope/                       ระบบดีไซน์: token สีและฟอนต์ (envelope.css), จุดสถานะและไอคอน (marks.tsx), ป้ายของเครื่องหมาย
   pages/                          LandingPage (/), SystemChooserPage (?systems), PeoplePage, AlertsPage, ReportsPage, GaitAssessmentPage
   dashboard/                      OfficeDashboard และ OfficeRoom ภาพรวมห้องของระบบ MediaPipe (?dashboard)
   components/AppNavigation.tsx    แถบเมนูของหน้าในระบบ MediaPipe
   components/CameraStage.tsx      กล้อง, canvas overlay และ detection loop (pose และ face) ของกล้อง 1 ตัว
-  components/CameraSourceSelector.tsx  เลือกกล้องในเครื่องหรือกล้อง IP (MJPEG)
+  components/CameraSourceSelector.tsx  เลือกกล้องในเครื่อง กล้อง IP (MJPEG) ลิงก์ go2rtc หรือ Simulator
   components/SettingsPanel.tsx    แผงตั้งค่าเกณฑ์ของหน้ากล้อง
   components/EnrollmentPanel.tsx  รายชื่อที่ลงทะเบียนใบหน้าและปุ่มลบ ในหน้ากล้อง
   components/AttendancePanel.tsx  การเข้า-ออกหน้ากล้องล่าสุด ในหน้ากล้องเมื่อเปิดฟีเจอร์ใบหน้า
@@ -133,6 +136,7 @@ frontend/src/
   hooks/useCameraDevices.ts       รายชื่อกล้องในเครื่อง
   hooks/usePersistentState.ts     state ที่จำค่าใน localStorage
   hooks/useTheme.ts               ธีมสว่างและมืด (key camwell:theme)
+  lib/officeSimulator.ts          Simulator: ห้องและคนจำลอง ให้ landmark แทนโมเดล
   lib/postureEngine.ts            pipeline ต่อเฟรมของกล้อง 1 ตัว (tracker, posture, fall, break)
   lib/postureAnalysis.ts          คำนวณมุมท่านั่งและจัดท่า
   lib/postureCalibration.ts       คำนวณ baseline จากช่วง Calibrate
@@ -157,7 +161,7 @@ frontend/src/
   services/datasetRecorder.ts     เก็บ sample dataset (เลือกกล้อง, ล็อกรุ่นโมเดล)
   services/postureBaselineStore.ts baseline ท่านั่งต่อกล้อง (localStorage)
   services/apiConfig.ts           API_BASE_URL และ fetch helper
-  services/beep.ts                เสียงแจ้งเตือน (Web Audio API)
+  services/beep.ts                เสียงเตือนการหกล้ม (Web Audio API)
   types/                          alerts, posture, fall, wellbeing, identity, person, cameraSource
 backend/                          camwell-backend (Express, SQLite ที่ data/camwell.sqlite): employees, alerts, presence, reports
 ```

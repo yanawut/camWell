@@ -1,16 +1,16 @@
 import type { ReactNode } from 'react'
-import { Arrow, Mark, Phrases, ThemeGlyph } from '../envelope/marks'
+import { Arrow, LogoGlyph, Mark, Phrases, ThemeGlyph } from '../envelope/marks'
 import { useTheme } from '../hooks/useTheme'
 import '../envelope/envelope.css'
 import './LandingPage.css'
 import './SystemChooserPage.css'
 
 // หน้าเลือกระบบ (/?systems) — ทุกทางเข้าแอปจากหน้าแรกพามาที่นี่
-// ฉลากแผ่นเดียวแบ่งสองฝั่งด้วยรอยปรุ: ซ้าย YOLOv8 (แนะนำ) ขวา MediaPipe พร้อมใช้ทั้งคู่
-// ฝั่งที่แนะนำมาก่อน (บนมือถือจึงอยู่จอแรก) ติ๊ก "เลือกฝั่งนี้" ไว้ และได้ตรายางอันเดียวของหน้า อีกฝั่งเป็นปุ่มกรอบหมึก
+// การ์ดสองใบ: ซ้าย YOLOv8 (แนะนำ) ขวา MediaPipe พร้อมใช้ทั้งคู่
+// ใบที่แนะนำมาก่อน (บนมือถือจึงอยู่จอแรก) ขอบมะนาวและได้ปุ่มหลักอันเดียวของหน้า อีกใบเป็นปุ่มรอง
 // ชื่อโมเดลตรงกับโค้ดจริง: hooks/usePoseLandmarker.ts, hooks/useFaceApiModels.ts,
 // yolo-backend/app/config.py (DET_MODEL, POSE_MODEL) และ yolo-backend/face_id.py (create_engine: InsightFace buffalo_l ถ้าติดตั้งไว้ ไม่งั้น YuNet + SFace)
-// แถวในตารางส่วนประกอบเรียงลำดับเดียวกันทั้งสองฝั่ง อ่านเทียบกันข้ามรอยปรุได้ทีละบรรทัด
+// แถวในตารางส่วนประกอบเรียงลำดับเดียวกันทั้งสองฝั่ง อ่านเทียบกันข้ามการ์ดได้ทีละบรรทัด
 // หน้านี้ไม่โหลดกล้องหรือโมเดล AI
 
 const CHECKS = ['ท่านั่ง', 'ระยะจอ', 'เวลาพัก', 'ความล้า', 'การล้ม', 'จำหน้า']
@@ -53,60 +53,38 @@ const FORMULAS: Formula[] = [
   },
 ]
 
-const TODAY = new Intl.DateTimeFormat('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date())
-
-/** แถบหัวซองของหน้าเลือกระบบ */
-function SystemsBand({ tag, back }: { tag: string; back: { href: string; label: string } }) {
+export default function SystemChooserPage() {
   const { theme, toggleTheme } = useTheme()
   const themeLabel = `เปลี่ยนเป็นโหมด${theme === 'dark' ? 'สว่าง' : 'มืด'}`
+
   return (
-    <>
-      <header className="rx-band">
-        <div className="rx-band-inner">
-          <a className="rx-shop" href="./">
-            <span className="rx-shop-name">CAMWELL</span>
-            <span className="rx-shop-tag">{tag}</span>
+    <div className="rx rx-tokens">
+      <div className="rx-scene rx-night sys-scene">
+        <header className="rx-top">
+          <a className="rx-brand" href="./" aria-label="Camwell - หน้าแรก">
+            <span className="rx-brand-mark"><LogoGlyph /></span>Camwell
           </a>
           <nav className="rx-nav" aria-label="เมนู">
-            <a className="rx-nav-link sys-nav-back" href={back.href}>{back.label}</a>
+            <a className="rx-nav-link sys-nav-back" href="./">หน้าแรก</a>
             <button className="rx-nav-icon" type="button" onClick={toggleTheme} aria-label={themeLabel} title={themeLabel}>
               <ThemeGlyph dark={theme === 'dark'} />
             </button>
           </nav>
+        </header>
+        <div className="sys-intro">
+          <p className="rx-eyebrow">เลือกระบบตรวจจับ</p>
+          <h1 className="sys-title">วันนี้จะดูห้อง<br />ด้วยระบบ<em>ไหน</em></h1>
         </div>
-      </header>
-      <div className="rx-perf" aria-hidden="true" />
-    </>
-  )
-}
-
-/** ช่องกรอกหัวฉลาก "ถึง" และ "วันที่" */
-function SheetFields() {
-  return (
-    <div className="rx-fields sys-fields">
-      <p className="rx-field"><span>ถึง</span><span className="rx-hand">หัวหน้าทีม / HR</span></p>
-      <p className="rx-field rx-field-date"><span>วันที่</span><span className="rx-hand">{TODAY}</span></p>
-    </div>
-  )
-}
-
-export default function SystemChooserPage() {
-  return (
-    <div className="rx rx-tokens">
-      <SystemsBand tag="เลือกระบบตรวจจับ" back={{ href: './', label: 'หน้าแรก' }} />
+      </div>
 
       <main className="rx-sheet sys-sheet">
-        <SheetFields />
-        <h1 className="sys-title">วันนี้จะดูห้องด้วยระบบไหน</h1>
-
         <div className="sys-split">
           {FORMULAS.map((f) => (
             <section key={f.id} className={`sys-half${f.recommended ? ' is-recommended' : ''}`} aria-labelledby={`sys-${f.id}`}>
               <div className="sys-top">
-                <span className="sys-pick" aria-hidden="true"><Mark state="tick" label="" />เลือกฝั่งนี้</span>
-                {f.recommended && <span className="sys-tag is-solid">แนะนำ</span>}
+                <h2 id={`sys-${f.id}`} className="sys-name">{f.name}</h2>
+                {f.recommended && <span className="sys-tag">แนะนำ</span>}
               </div>
-              <h2 id={`sys-${f.id}`} className="sys-name">{f.name}</h2>
               <p className="sys-where"><Phrases text={f.where} /></p>
 
               <table className="sys-parts">
@@ -130,13 +108,13 @@ export default function SystemChooserPage() {
                 ))}
               </ul>
 
-              {/* ลิงก์ของแต่ละฝั่งขยายพื้นที่กดเต็มครึ่งหน้า (::after) — ชี้ตรงไหนของฝั่งนั้นก็เข้าได้ */}
+              {/* ลิงก์ของแต่ละฝั่งขยายพื้นที่กดเต็มการ์ด (::after) — ชี้ตรงไหนของฝั่งนั้นก็เข้าได้ */}
               <div className="sys-actions">
                 <a className="sys-go" href={f.href}>
                   {f.recommended ? (
-                    <span className="rx-stamp sys-stamp"><span className="rx-stamp-face">{f.action} <Arrow size={24} /></span></span>
+                    <span className="rx-cta">{f.action} <Arrow size={20} /></span>
                   ) : (
-                    <span className="rx-secondary sys-secondary">{f.action} <Arrow /></span>
+                    <span className="rx-secondary">{f.action} <Arrow /></span>
                   )}
                 </a>
               </div>

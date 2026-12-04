@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react'
-import { ThemeGlyph } from './marks'
+import { LogoGlyph, ThemeGlyph } from './marks'
 import { goTo, hrefFor, YOLO_PAGE_IDS, YOLO_PAGES, type YoloPage } from './pages'
 import { useTheme } from './useTheme'
 
@@ -21,7 +21,7 @@ export default function YoloNav({ active }: { active: YoloPage }) {
   return (
     <header className="yd-nav">
       <div className="yd-nav-inner">
-        <a className="yd-nav-brand" href="./" aria-label="Camwell - กลับหน้าแรก">CAMWELL</a>
+        <a className="yd-nav-brand" href="./" aria-label="Camwell - กลับหน้าแรก"><span className="yd-nav-logo"><LogoGlyph /></span>Camwell</a>
         <nav className="yd-nav-links" aria-label="เมนูหลัก">
           {YOLO_PAGE_IDS.map((page) => (
             <a

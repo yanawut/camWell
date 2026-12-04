@@ -43,7 +43,7 @@ export const COLORS: Record<PersonState | ObjectClass, string> = {
   laptop: 'rgb(205,200,200)',
 }
 const TEAL = 'rgb(40,210,200)'
-const FONT = '"IBM Plex Sans Thai Looped", "Leelawadee UI", sans-serif'
+const FONT = 'Geist, Anuphan, "Leelawadee UI", sans-serif'
 const PANEL_BG = '#0d121c'
 
 /** เส้นโครงร่างของ keypoint 17 จุดแบบ COCO (ลำดับเดียวกับ ultralytics) */

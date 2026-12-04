@@ -10,6 +10,8 @@ import {
   dailyCsv,
   filterPeople,
   hourText,
+  lineShareUrl,
+  lineText,
   plotScale,
   regionsText,
   share,
@@ -219,5 +221,30 @@ describe('regionsText', () => {
 describe('cardFileName', () => {
   it('replaces characters Windows forbids in file names', () => {
     expect(cardFileName('ก/ข:ค', '2026-11-21')).toBe('ก_ข_ค_2026-11-21.png')
+  })
+})
+
+describe('LINE summary', () => {
+  it('lists what was found and survives the share link', () => {
+    const text = lineText(
+      person('คนที่ 2', 'high', {
+        types: [
+          { type: 'neck', text: 'ก้มคอ/ยื่นคอ', category: 'posture', count: 2 },
+          { type: 'fall', text: 'หกล้ม', category: 'fall', count: 1 },
+        ],
+        symptoms: ['ปวดคอ'],
+        advice: ['ยกจอ'],
+      }),
+      '2026-11-19',
+    )
+    expect(text).toContain('👤 คนที่ 2 (cam-1, cam-2)')
+    expect(text).toContain('🟡 ก้มคอ/ยื่นคอ: 2 ครั้ง')
+    expect(text).toContain('🔴 หกล้ม: 1 ครั้ง')
+    expect(text).toContain('• ปวดคอ')
+    expect(new URL(lineShareUrl(text)).searchParams.get('text')).toBe(text)
+  })
+
+  it('says so when nothing was found', () => {
+    expect(lineText(person('A', 'low'), '2026-11-19')).toContain('🟢 ไม่พบอาการผิดปกติวันนี้')
   })
 })

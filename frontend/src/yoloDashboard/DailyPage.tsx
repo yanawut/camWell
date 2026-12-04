@@ -13,7 +13,6 @@ import {
   formatSeconds,
   isoDay,
   LEVEL_TEXT,
-  personText,
 } from '../yoloConsole/wellness'
 import {
   axisTicks,
@@ -21,6 +20,8 @@ import {
   dailyCsv,
   filterPeople,
   hourText,
+  lineShareUrl,
+  lineText,
   plotScale,
   regionsText,
   RISK_LEVELS,
@@ -32,7 +33,7 @@ import { LedgerCell, PageHead, Segment, SortTable, type Column } from './ui'
 import { usePersistentState } from './usePersistentState'
 import './yd-reports.css'
 
-// หมึกเดียว: แยกหมวดในกราฟด้วยลายพิมพ์ (DESIGN.md: Print Pattern Rule) แดงตรายางเฉพาะการล้ม
+// แยกหมวดในกราฟด้วยทั้งสีและลาย (DESIGN.md: กราฟ) แดงเฉพาะการล้ม
 type PrintFill = 'solid' | 'hatch' | 'dots' | 'outline' | 'stamp'
 const CATEGORY_FILL: Record<WellCategory, PrintFill> = {
   posture: 'solid',
@@ -186,8 +187,8 @@ const BODY_PARTS: { key: string; region: string | null; shape: ReactElement }[] 
 ]
 
 /**
- * รูปคนมองด้านหน้า: จุดที่เฝ้าระวังเป็นแดงตรายาง ส่วนอื่นเป็นเส้นหมึก
- * วาดสองชั้น (เส้นหมึก / จุดแดง) ด้วย currentColor ของ svg แต่ละชั้น เพราะ html-to-image คัดลอกสไตล์ให้แค่ svg ราก
+ * รูปคนมองด้านหน้า: จุดที่เฝ้าระวังเป็นแดง ส่วนอื่นเป็นลายเส้น
+ * วาดสองชั้น (ลายเส้น / จุดแดง) ด้วย currentColor ของ svg แต่ละชั้น เพราะ html-to-image คัดลอกสไตล์ให้แค่ svg ราก
  * ไม่พา CSS ของรูปข้างในไปด้วย รูป PNG ที่บันทึกจึงได้สีเดียวกับบนจอ
  */
 function BodyFigure({ regions }: { regions: string[] }) {
@@ -220,9 +221,10 @@ function PersonReportCard({ person: p, date }: { person: DailyPerson; date: stri
     if (!node) throw new Error('ไม่พบการ์ด')
     const blob = await toBlob(node, {
       pixelRatio: 2,
-      // พื้นรูปเป็นสีกระดาษของธีมที่เปิดอยู่ (กระดาษอยู่ที่ .yd ไม่ใช่ body)
+      // พื้นรูปเป็นสีพื้นของธีมที่เปิดอยู่ (พื้นอยู่ที่ .yd ไม่ใช่ body)
       backgroundColor: getComputedStyle(node).getPropertyValue('--yd-paper').trim(),
       filter: (n: HTMLElement) => !n.dataset?.noexport,
+      style: { scale: 'none', boxShadow: 'none' }, // เมาส์ชี้การ์ดอยู่ตอนกดบันทึก รูปต้องไม่ติดขอบเรืองแสง
     })
     if (!blob) throw new Error('สร้างรูปไม่ได้')
     return blob
@@ -244,8 +246,8 @@ function PersonReportCard({ person: p, date }: { person: DailyPerson; date: stri
   }
   const copyText = async () => {
     try {
-      await navigator.clipboard.writeText(personText(p, date))
-      toast.success('คัดลอกข้อความแล้ว')
+      await navigator.clipboard.writeText(lineText(p, date))
+      toast.success('คัดลอกข้อความ LINE แล้ว')
     } catch (e) {
       toast.error(`คัดลอกไม่ได้: ${errorText(e)}`)
     }
@@ -314,7 +316,8 @@ function PersonReportCard({ person: p, date }: { person: DailyPerson; date: stri
       <div className="yd-reports-card-actions yd-noprint" data-noexport="1">
         <button type="button" className="yd-btn-line is-small" onClick={() => void savePng()}>บันทึกรูป PNG</button>
         <button type="button" className="yd-btn-line is-small" onClick={() => void copyImage()}>คัดลอกรูป</button>
-        <button type="button" className="yd-btn-line is-small" onClick={() => void copyText()}>คัดลอกข้อความ</button>
+        <button type="button" className="yd-btn-line is-small" onClick={() => void copyText()}>คัดลอกข้อความ LINE</button>
+        <a className="yd-btn is-small" href={lineShareUrl(lineText(p, date))} target="_blank" rel="noopener noreferrer">ส่งเข้า LINE</a>
       </div>
     </article>
   )

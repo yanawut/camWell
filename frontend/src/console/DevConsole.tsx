@@ -343,7 +343,7 @@ export default function DevConsole(props: DevConsoleProps) {
             </div>
             <label className="dc-check">
               <input type="checkbox" checked={soundEnabled} onChange={(e) => onSoundEnabledChange(e.target.checked)} />
-              เสียงแจ้งเตือน
+              เสียงเตือนหกล้ม
             </label>
             <label className="dc-check">
               <input
