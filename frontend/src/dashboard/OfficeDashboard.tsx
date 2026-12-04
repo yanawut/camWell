@@ -2,10 +2,12 @@ import { useState, type ReactNode } from 'react'
 import OfficeRoom from './OfficeRoom'
 import { DEMO_ALERT_COUNTS, useDemoPeople } from './useDemoPeople'
 import { useTodayAlertCounts } from './useTodayAlertCounts'
-import type { CameraSlot } from '../types/cameraSource'
+import type { CameraSlot, CameraSource } from '../types/cameraSource'
 import type { PersonSummary } from '../types/person'
 import { isMultiPersonMode, MAX_TRACKED_PEOPLE, type DetectionMode } from '../lib/multiPerson'
+import { clampSimPeople } from '../lib/officeSimulator'
 import AppNavigation from '../components/AppNavigation'
+import CameraSourceSelector from '../components/CameraSourceSelector'
 import { Glyph, LockGlyph, Mark, ZzMark } from '../envelope/marks'
 import '../envelope/envelope.css'
 import './dashboard.css'
@@ -17,6 +19,7 @@ interface Props {
   cameraSlots: CameraSlot[]
   peopleBySlot: Record<string, PersonSummary[]>
   renderCameraStage: (slot: CameraSlot) => ReactNode
+  onCameraSlotSourceChange: (slotId: string, source: CameraSource) => void
   detectionMode: DetectionMode
   onDetectionModeChange: (mode: DetectionMode) => void
   /** จำนวนเหตุการณ์แจ้งเตือนที่เกิดในหน้านี้ — เปลี่ยนเมื่อไหร่ดึงจำนวน "วันนี้" จาก backend ใหม่ทันที */
@@ -58,6 +61,7 @@ export default function OfficeDashboard({
   cameraSlots,
   peopleBySlot,
   renderCameraStage,
+  onCameraSlotSourceChange,
   detectionMode,
   onDetectionModeChange,
   alertEventCount,
@@ -76,6 +80,8 @@ export default function OfficeDashboard({
   const total = cameraSlots.reduce((sum, slot) => sum + (roomPeople[slot.id]?.length ?? 0), 0)
   const cameraIds = new Set(cameraSlots.map((slot) => slot.id))
   const multi = isMultiPersonMode(detectionMode)
+  const isSim = (slot: CameraSlot) => slot.source.kind === 'sim'
+  const anySim = cameraSlots.some(isSim)
 
   const scrollToRoom = (cameraId: string) => {
     document.getElementById(`room-${cameraId}`)?.scrollIntoView({ block: 'center' })
@@ -110,7 +116,7 @@ export default function OfficeDashboard({
             <div className="dash-head-title">
               <h1>ห้องที่กำลังตรวจสอบ</h1>
               <span className="dash-live"><span className="dash-live-dot" aria-hidden="true" />LIVE</span>
-              {(IS_DEMO || cameraSlots.some((slot) => slot.source.kind === 'sim')) && <span className="rx-sample">ตัวอย่างจำลอง</span>}
+              {(IS_DEMO || anySim) && <span className="rx-sample">ตัวอย่างจำลอง</span>}
             </div>
             <div className="dash-tally">
               <p className="rx-field"><span>พบในห้อง</span><span className="rx-hand">{total} คน</span></p>
@@ -138,13 +144,14 @@ export default function OfficeDashboard({
             </p>
           </div>
 
-          {!IS_DEMO && detectionMode === 'workstation' && (
+          {/* ภาพจำลองไม่ถูกจำกัดตามโหมด */}
+          {!IS_DEMO && detectionMode === 'workstation' && !cameraSlots.every(isSim) && (
             <p className="dash-hint">
               <strong>หมายเหตุ:</strong> โหมดปัจจุบันตรวจได้ 1 คนต่อกล้อง ติ๊ก "โหมดตรวจจับหลายคน" เพื่อแสดงได้สูงสุด {MAX_TRACKED_PEOPLE} คนต่อห้อง
             </p>
           )}
 
-          <div className={`dash-workspace${showCameras && multi ? ' is-split' : ''}`}>
+          <div className={`dash-workspace${showCameras && (multi || anySim) ? ' is-split' : ''}`}>
             <section className="dash-rooms" aria-label="ห้องที่กำลังตรวจสอบ">
               {cameraSlots.map((slot, index) => {
                 const room = roomPresentation(slot, index)
@@ -164,6 +171,7 @@ export default function OfficeDashboard({
                       })
                     }}
                     alertCounts={alertCounts}
+                    sourceLabel={isSim(slot) ? `Simulator (${clampSimPeople(slot.source.simPeople)} คน)` : undefined}
                   />
                 )
               })}
@@ -174,6 +182,15 @@ export default function OfficeDashboard({
               {cameraSlots.map((slot) => (
                 <article className="dash-camera" id={`camera-feed-${slot.id}`} key={slot.id}>
                   {renderCameraStage(slot)}
+                  {/* mount เมื่อเปิดดูเท่านั้น — ตัวเลือกขอสิทธิ์กล้องตอน mount เพื่ออ่านชื่ออุปกรณ์ */}
+                  {showCameras && (
+                    <CameraSourceSelector
+                      value={slot.source}
+                      onChange={(source) => onCameraSlotSourceChange(slot.id, source)}
+                      title={slot.label}
+                      allowSim
+                    />
+                  )}
                 </article>
               ))}
             </section>

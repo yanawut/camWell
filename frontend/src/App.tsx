@@ -294,6 +294,7 @@ function CameraApp() {
         onBreakDue={handleBreakDue}
         onPeopleUpdate={(summaries) => handlePeopleUpdate(slot.id, summaries)}
         onPersonEnrolled={handlePersonEnrolled}
+        statusOnTop
       />
     )
     return (
@@ -302,6 +303,7 @@ function CameraApp() {
           cameraSlots={cameraSlots}
           peopleBySlot={peopleBySlot}
           renderCameraStage={renderCameraStage}
+          onCameraSlotSourceChange={handleCameraSlotSourceChange}
           detectionMode={detectionMode}
           onDetectionModeChange={setDetectionMode}
           alertEventCount={events.length}

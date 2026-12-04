@@ -151,6 +151,8 @@ interface Props {
   poseModel?: PoseModelVariant
   /** (Dev Console) รูปแบบโครงร่างที่วาด — ไม่ส่ง = basic เหมือนเดิม */
   skeletonMode?: SkeletonMode
+  /** (Dashboard) วางบรรทัดจำนวนคน หมายเหตุความเป็นส่วนตัว และปุ่มหลักไว้เหนือภาพ แทนใต้ภาพ */
+  statusOnTop?: boolean
 }
 
 export default function CameraStage({
@@ -180,6 +182,7 @@ export default function CameraStage({
   poseModel = DEFAULT_POSE_MODEL,
   skeletonMode = DEFAULT_SKELETON_MODE,
   overlay,
+  statusOnTop = false,
 }: Props) {
   const webcamRef = useRef<Webcam>(null)
   const imgRef = useRef<HTMLImageElement>(null)
@@ -1028,8 +1031,42 @@ export default function CameraStage({
       })
   }, [enrollName, enrollConsentChecked, onPersonEnrolled])
 
+  const statusText = (
+    <p className="current-issue">
+      {isSim ? `ภาพจำลอง · ตรวจพบในเฟรม: ${peopleCount} คน` : <>ตรวจพบในเฟรม: {peopleCount} คน (รองรับสูงสุด {formatMaxPeople(maxPeopleFor(detectionMode))} คน) · Pose ใช้เวลา ~{poseInferenceMs} ms/ครั้ง</>}
+    </p>
+  )
+  const primaryButton = isSim ? (
+    <button type="button" className="secondary-button" onClick={() => simulatorRef.current?.triggerFall()}>
+      จำลองการล้ม 1 คน
+    </button>
+  ) : (
+    <button
+      type="button"
+      className="secondary-button"
+      onClick={handleCalibratePosture}
+      disabled={isCalibratingPosture}
+    >
+      {isCalibratingPosture
+        ? 'กำลัง Calibrate...'
+        : postureBaseline
+          ? 'Calibrate ท่านั่งดีใหม่'
+          : 'Calibrate ท่านั่งดี (แนะนำให้ทำก่อนใช้งาน)'}
+    </button>
+  )
+  const privacyNote = <p className="privacy-note">วิดีโอทั้งหมดประมวลผลในเบราว์เซอร์นี้เท่านั้น ไม่มีการส่งภาพ/วิดีโอออกจากเครื่อง</p>
+
   return (
     <div className="posture-monitor">
+      {statusOnTop && (
+        <div className="camera-stage-head">
+          <div className="camera-stage-heading">
+            {statusText}
+            {privacyNote}
+          </div>
+          {primaryButton}
+        </div>
+      )}
       <div className={`camera-frame ${isAlerting ? 'alerting' : ''}`}>
         {cameraSource.kind === 'local' ? (
           <Webcam
@@ -1095,27 +1132,8 @@ export default function CameraStage({
         {isAlerting && <div className="camera-status-banner banner-alert"><WarnGlyph size={16} />{alertBannerText}</div>}
         {overlay}
       </div>
-      <p className="current-issue">
-        {isSim ? `ภาพจำลอง · ตรวจพบในเฟรม: ${peopleCount} คน` : <>ตรวจพบในเฟรม: {peopleCount} คน (รองรับสูงสุด {formatMaxPeople(maxPeopleFor(detectionMode))} คน) · Pose ใช้เวลา ~{poseInferenceMs} ms/ครั้ง</>}
-      </p>
-      {isSim ? (
-        <button type="button" className="secondary-button" onClick={() => simulatorRef.current?.triggerFall()}>
-          จำลองการล้ม 1 คน
-        </button>
-      ) : (
-        <button
-          type="button"
-          className="secondary-button"
-          onClick={handleCalibratePosture}
-          disabled={isCalibratingPosture}
-        >
-          {isCalibratingPosture
-            ? 'กำลัง Calibrate...'
-            : postureBaseline
-              ? 'Calibrate ท่านั่งดีใหม่'
-              : 'Calibrate ท่านั่งดี (แนะนำให้ทำก่อนใช้งาน)'}
-        </button>
-      )}
+      {!statusOnTop && statusText}
+      {!statusOnTop && primaryButton}
       {calibrationMessage && <p className="panel-note">{calibrationMessage}</p>}
       {faceFeaturesEnabled && !isSim && (
         <>
@@ -1149,7 +1167,7 @@ export default function CameraStage({
           {enrollStatus === 'error' && enrollError && <p className="panel-note panel-warning">{enrollError}</p>}
         </>
       )}
-      <p className="privacy-note">วิดีโอทั้งหมดประมวลผลในเบราว์เซอร์นี้เท่านั้น ไม่มีการส่งภาพ/วิดีโอออกจากเครื่อง</p>
+      {!statusOnTop && privacyNote}
     </div>
   )
 }

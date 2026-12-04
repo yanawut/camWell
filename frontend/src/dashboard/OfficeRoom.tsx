@@ -15,25 +15,32 @@ interface Seat {
   /** จุดกึ่งกลางของคน (ตำแหน่งเก้าอี้) ในพิกัดผัง */
   cx: number
   cy: number
-  /** ป้ายชื่ออยู่ใต้หรือเหนือเก้าอี้ — เลือกฝั่งที่ไม่ทับเฟอร์นิเจอร์ แม้ผังถูกย่อบนจอแคบ */
-  tag: 'below' | 'above'
+  /** ป้ายชื่ออยู่ฝั่งไหนของเก้าอี้ — เลือกฝั่งที่ไม่ทับเฟอร์นิเจอร์ แม้ผังถูกย่อบนจอแคบ */
+  tag: 'below' | 'above' | 'left' | 'right'
 }
 
-// 4 ที่นั่งต่อห้อง = จำนวนคนสูงสุดที่ตรวจได้ต่อกล้อง (MAX_TRACKED_PEOPLE) — ลำดับ = ลำดับที่คนใหม่ได้นั่ง
+const TAG_GAP = 15
+
+// 6 ที่นั่งต่อห้อง = จำนวนคนสูงสุดของ Simulator — คนที่เกินจำนวนโต๊ะ (เช่นโหมดไม่จำกัด) มีแค่ในตาราง ไม่มีบนผัง
+// ลำดับ = ลำดับที่คนใหม่ได้นั่ง: มุมก่อน แล้วค่อยแถวกลาง (โต๊ะกลางแถวล่างใกล้ประตูที่สุดจึงไว้ท้ายสุด)
 // แถวบนอยู่สูงพอให้ป้ายชื่อใต้เก้าอี้ไม่ชนโต๊ะแถวล่าง (ผังกว้างแค่ ~280px บนจอ 320px)
 const OFFICE_SEATS: Seat[] = [
-  { cx: 99, cy: 78, tag: 'below' },
-  { cx: 301, cy: 78, tag: 'below' },
-  { cx: 99, cy: 188, tag: 'below' },
-  { cx: 301, cy: 188, tag: 'below' },
+  { cx: 72, cy: 68, tag: 'below' },
+  { cx: 328, cy: 68, tag: 'below' },
+  { cx: 72, cy: 162, tag: 'below' },
+  { cx: 328, cy: 162, tag: 'below' },
+  { cx: 200, cy: 68, tag: 'below' },
+  { cx: 200, cy: 162, tag: 'below' },
 ]
 
-// ห้องประชุม: แถวบนติดโต๊ะประชุม ป้ายชื่อจึงอยู่เหนือเก้าอี้
+// ห้องประชุม: แถวบนติดโต๊ะประชุม ป้ายชื่อจึงอยู่เหนือเก้าอี้ ส่วนหัวโต๊ะสองข้างป้ายชื่ออยู่ด้านนอกโต๊ะ
 const MEETING_SEATS: Seat[] = [
   { cx: 160, cy: 62, tag: 'above' },
   { cx: 240, cy: 62, tag: 'above' },
   { cx: 160, cy: 190, tag: 'below' },
   { cx: 240, cy: 190, tag: 'below' },
+  { cx: 96, cy: 125, tag: 'left' },
+  { cx: 304, cy: 125, tag: 'right' },
 ]
 
 type RoomVariant = 'office' | 'meeting'
@@ -93,6 +100,12 @@ function countLevel(count: number): 'none' | 'some' | 'many' {
   return count <= 10 ? 'some' : 'many'
 }
 
+function tagPosition({ cx, cy, tag }: Seat) {
+  const x = tag === 'left' ? cx - TAG_GAP : tag === 'right' ? cx + TAG_GAP : cx
+  const y = tag === 'below' ? cy + TAG_GAP : tag === 'above' ? cy - TAG_GAP : cy
+  return { left: `${(x / PLAN_W) * 100}%`, top: `${(y / PLAN_H) * 100}%` }
+}
+
 /** ผนัง หน้าต่าง ประตู และกริดพื้น (เหมือนกันทุกห้อง) */
 function PlanShell({ children }: { children: ReactNode }) {
   const grid: ReactNode[] = []
@@ -121,21 +134,21 @@ function OfficeFurniture() {
   return (
     <g className="plan-furniture">
       {OFFICE_SEATS.map(({ cx, cy }) => {
-        const x = cx - 55
-        const y = cy - 52
+        const x = cx - 50
+        const y = cy - 48
         return (
           <g key={`${cx}-${cy}`}>
-            <rect className="plan-desk" x={x} y={y} width="110" height="34" />
+            <rect className="plan-desk" x={x} y={y} width="100" height="30" />
             <rect className="plan-screen" x={cx - 15} y={y + 5} width="30" height="5" />
-            <rect className="plan-keys" x={cx - 13} y={y + 19} width="26" height="7" />
+            <rect className="plan-keys" x={cx - 13} y={y + 16} width="26" height="7" />
             <rect className="plan-chair" x={cx - 12} y={cy - 11} width="24" height="22" />
           </g>
         )
       })}
       {/* ต้นไม้มุมห้อง */}
       <g className="plan-plant">
-        <circle cx="366" cy="216" r="11" />
-        <path d="M366 205v22M355 216h22M358 208l16 16M374 208l-16 16" />
+        <circle cx="372" cy="224" r="11" />
+        <path d="M372 213v22M361 224h22M364 216l16 16M380 216l-16 16" />
       </g>
     </g>
   )
@@ -145,7 +158,7 @@ function MeetingFurniture() {
   return (
     <g className="plan-furniture">
       <rect className="plan-desk" x="112" y="86" width="176" height="78" />
-      {[...MEETING_SEATS, { cx: 96, cy: 125 }, { cx: 304, cy: 125 }].map(({ cx, cy }) => (
+      {MEETING_SEATS.map(({ cx, cy }) => (
         <rect key={`${cx}-${cy}`} className="plan-chair" x={cx - 12} y={cy - 11} width="24" height="22" />
       ))}
       {/* จอนำเสนอบนผนังซ้าย */}
@@ -182,6 +195,8 @@ interface Props {
   onOpenCamera: () => void
   /** จำนวนครั้งที่ถูกแจ้งเตือนวันนี้ของแต่ละคน (key = employeeId) — คนที่ยังระบุตัวตนไม่ได้จะไม่มีตัวเลข */
   alertCounts: Map<string, number>
+  /** บอกแหล่งภาพเมื่อไม่ใช่กล้องจริง เช่น "Simulator (6 คน)" */
+  sourceLabel?: string
 }
 
 export default function OfficeRoom({
@@ -192,6 +207,7 @@ export default function OfficeRoom({
   fallMessages = NO_FALLS,
   onOpenCamera,
   alertCounts,
+  sourceLabel,
 }: Props) {
   const seats = variant === 'meeting' ? MEETING_SEATS : OFFICE_SEATS
   const hasFallAlert = fallMessages.length > 0
@@ -222,19 +238,19 @@ export default function OfficeRoom({
     return () => window.clearTimeout(timer)
   }, [leavingKey])
 
-  const present = seated.filter((s) => !s.leaving)
-  const alerting = present.filter((s) => activeIssues(s.person).length > 0).length
+  // นับและแสดงในตารางจากทุกคนในเฟรม ไม่ใช่แค่คนที่ได้โต๊ะบนผัง
+  const alerting = people.filter((person) => activeIssues(person).length > 0).length
   const headingId = id ? `${id}-title` : undefined
   const todayCount = (person: PersonSummary) => (person.employeeId ? (alertCounts.get(person.employeeId) ?? 0) : null)
 
   let status: { mark: 'ring' | 'tick' | 'empty'; text: string; tone?: 'alert' }
   if (hasFallAlert) status = { mark: 'ring', text: 'ตรวจพบการล้ม · เปิดภาพสดเพื่อตรวจสอบ', tone: 'alert' }
-  else if (alerting > 0) status = { mark: 'ring', text: `มีคน ${present.length} คน · เตือนอยู่ ${alerting} คน`, tone: 'alert' }
-  else if (present.length > 0) status = { mark: 'tick', text: `มีคน ${present.length} คน · ปกติทุกคน` }
+  else if (alerting > 0) status = { mark: 'ring', text: `มีคน ${people.length} คน · เตือนอยู่ ${alerting} คน`, tone: 'alert' }
+  else if (people.length > 0) status = { mark: 'tick', text: `มีคน ${people.length} คน · ปกติทุกคน` }
   else status = { mark: 'empty', text: 'ว่าง' }
 
   // ตารางรายชื่อ: คนที่มีอาการค้างขึ้นก่อน
-  const roster = [...present].sort((a, b) => activeIssues(b.person).length - activeIssues(a.person).length)
+  const roster = [...people].sort((a, b) => activeIssues(b).length - activeIssues(a).length)
 
   return (
     <section id={id} className={`dash-room${hasFallAlert ? ' is-fall' : ''}`} aria-labelledby={headingId}>
@@ -245,6 +261,7 @@ export default function OfficeRoom({
             <Mark state={status.mark} label="" small />
             {status.text}
           </p>
+          {sourceLabel && <p className="dash-room-source">แหล่งภาพ: {sourceLabel}</p>}
         </div>
         <button type="button" className={hasFallAlert ? 'dash-open-live is-fall' : 'rx-secondary is-small'} onClick={onOpenCamera}>
           {hasFallAlert ? 'เปิดภาพสดทันที' : 'ดูภาพสด'}
@@ -253,7 +270,7 @@ export default function OfficeRoom({
 
       <div className="dash-room-body">
         <div className="dash-plan">
-          <svg viewBox={`0 0 ${PLAN_W} ${PLAN_H}`} role="img" aria-label={`ผัง${title}: ${present.length > 0 ? `มีคน ${present.length} คน` : 'ว่าง'}`}>
+          <svg viewBox={`0 0 ${PLAN_W} ${PLAN_H}`} role="img" aria-label={`ผัง${title}: ${people.length > 0 ? `มีคน ${people.length} คน` : 'ว่าง'}`}>
             <PlanShell>{variant === 'meeting' ? <MeetingFurniture /> : <OfficeFurniture />}</PlanShell>
             {seated.map(({ person, seat, leaving }) => (
               <g key={person.trackId} className={`plan-person${leaving ? ' is-leaving' : ''}`}>
@@ -263,14 +280,13 @@ export default function OfficeRoom({
           </svg>
           {/* ชื่อเป็น HTML ทับบนผัง (ตัวอักษรคมชัดกว่าวาดใน SVG ที่ถูกย่อ/ขยาย) */}
           {seated.map(({ person, seat, leaving }) => {
-            const { cx, cy, tag } = seats[seat]
             const count = todayCount(person)
             const alert = activeIssues(person).length > 0
             return (
               <div
                 key={person.trackId}
-                className={`plan-tag is-${tag}${leaving ? ' is-leaving' : ''}${alert ? ' is-alert' : ''}`}
-                style={{ left: `${(cx / PLAN_W) * 100}%`, top: `${((tag === 'below' ? cy + 15 : cy - 15) / PLAN_H) * 100}%` }}
+                className={`plan-tag is-${seats[seat].tag}${leaving ? ' is-leaving' : ''}${alert ? ' is-alert' : ''}`}
+                style={tagPosition(seats[seat])}
                 title={activeIssues(person).join(' · ') || person.postureStatus}
               >
                 <span className="plan-name">{person.label}</span>
@@ -300,7 +316,7 @@ export default function OfficeRoom({
                   <td className="rx-hand dash-roster-count is-many">ทันที</td>
                 </tr>
               ))}
-              {roster.map(({ person }) => {
+              {roster.map((person) => {
                 const issues = activeIssues(person)
                 const count = todayCount(person)
                 return (
